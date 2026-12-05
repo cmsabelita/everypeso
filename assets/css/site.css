@@ -623,23 +623,31 @@ tr:last-child td {
 
 .slide-dots {
   display: flex;
-  gap: 8px;
 }
 
+/* 24px tap area around a 10px dot. */
 .slide-dots button {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  min-width: 24px;
+  height: 24px;
   border: 0;
-  padding: 0;
-  background: var(--border);
+  padding: 0 4px;
+  background: none;
   cursor: pointer;
 }
 
-.slide-dots button[aria-current="true"] {
-  background: var(--green);
-  width: 24px;
+.slide-dots button::before {
+  content: "";
+  width: 10px;
+  height: 10px;
   border-radius: 5px;
+  background: var(--border);
+}
+
+.slide-dots button[aria-current="true"]::before {
+  width: 24px;
+  background: var(--green);
 }
 
 @media (max-width: 900px) {
@@ -656,4 +664,40 @@ tr:last-child td {
   .slide {
     flex-basis: 78%;
   }
+}
+
+/* Articles and contact */
+.page .lead {
+  margin-bottom: 8px;
+}
+
+.article-list {
+  display: grid;
+  gap: 14px;
+  margin-top: 28px;
+}
+
+.card-link {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+}
+
+.card-link:hover {
+  border-color: var(--blue);
+}
+
+.card-link h3 {
+  color: var(--text);
+}
+
+.btn-mail {
+  display: inline-block;
+  padding: 12px 22px;
+  border-radius: 12px;
+  background: var(--blue);
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+  word-break: break-all;
 }

@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://cmsabelita.github.io/everypeso/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <image:image><image:loc>https://cmsabelita.github.io/everypeso/assets/img/ep-home-dark.jpg</image:loc></image:image>
     <image:image><image:loc>https://cmsabelita.github.io/everypeso/assets/img/ep-accounts-dark.jpg</image:loc></image:image>
     <image:image><image:loc>https://cmsabelita.github.io/everypeso/assets/img/ep-budgets-dark.jpg</image:loc></image:image>
@@ -20,7 +20,7 @@
   </url>
   <url>
     <loc>https://cmsabelita.github.io/everypeso/contact.html</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://cmsabelita.github.io/everypeso/privacy-policy.html</loc>
@@ -28,6 +28,22 @@
   </url>
   <url>
     <loc>https://cmsabelita.github.io/everypeso/terms.html</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
+  </url>
+  <url>
+    <loc>https://cmsabelita.github.io/everypeso/learn.html</loc>
+    <lastmod>2026-12-05</lastmod>
+  </url>
+  <url>
+    <loc>https://cmsabelita.github.io/everypeso/budget-kinsenas-katapusan.html</loc>
+    <lastmod>2026-12-05</lastmod>
+  </url>
+  <url>
+    <loc>https://cmsabelita.github.io/everypeso/emergency-fund-philippines.html</loc>
+    <lastmod>2026-12-05</lastmod>
+  </url>
+  <url>
+    <loc>https://cmsabelita.github.io/everypeso/how-to-compute-net-worth.html</loc>
+    <lastmod>2026-12-05</lastmod>
   </url>
 </urlset>
