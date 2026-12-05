@@ -1,4 +1,4 @@
-"""Build /learn/ and /tools/ pages, redirects from the old article URLs and the sitemap.
+"""Build /learn/ and /tools/ pages, redirects from the old article URLs, the sitemap and llms.txt.
 
 Run from the site root:  python3 _build/build.py
 Share images are rendered separately with _build/og.py.
@@ -276,24 +276,30 @@ CALC_JS = r"""
 (function () {
   var fmt = new Intl.NumberFormat("en-PH", { style: "currency", currency: "PHP", maximumFractionDigits: 0 });
   function num(id) { var v = parseFloat(String(document.getElementById(id).value).replace(/,/g, "")); return isFinite(v) && v > 0 ? v : 0; }
-  function out(id, text) { document.getElementById(id).textContent = text; }
+  var results = {};
+  function out(id, text) { results[id] = text; document.getElementById(id).textContent = text; }
   var form = document.querySelector("form.calc");
-  function run() { window.CALC(num, out, fmt); }
+  function run() { results = {}; window.CALC(num, out, fmt); }
   form.addEventListener("input", run);
-  form.addEventListener("submit", function (ev) { ev.preventDefault(); run(); });
+  form.addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    run();
+    // WebMCP: an AI agent that called this form as a tool gets the computed results back.
+    if (ev.agentInvoked) ev.respondWith(Promise.resolve(results));
+  });
   run();
 })();
 </script>"""
 
 CALCS = {
     "emergency-fund-calculator": ("""
-        <form class="calc">
-          <label>Essential expenses per month (₱)<input id="essentials" inputmode="decimal" value="25000" /></label>
+        <form class="calc" toolname="emergency_fund_calculator" tooldescription="Compute an emergency fund target in Philippine pesos from monthly essential expenses and months to cover, and how long it takes to reach it at a monthly saving amount." toolautosubmit>
+          <label>Essential expenses per month (₱)<input id="essentials" name="essentials" inputmode="decimal" value="25000" /></label>
           <label>Months to cover
-            <select id="months"><option value="3">3 months</option><option value="4">4 months</option><option value="6" selected>6 months</option><option value="9">9 months</option><option value="12">12 months</option></select>
+            <select id="months" name="months"><option value="3">3 months</option><option value="4">4 months</option><option value="6" selected>6 months</option><option value="9">9 months</option><option value="12">12 months</option></select>
           </label>
-          <label>Already saved (₱)<input id="saved" inputmode="decimal" value="20000" /></label>
-          <label>You can save per month (₱)<input id="monthly" inputmode="decimal" value="5000" /></label>
+          <label>Already saved (₱)<input id="saved" name="saved" inputmode="decimal" value="20000" /></label>
+          <label>You can save per month (₱)<input id="monthly" name="monthly" inputmode="decimal" value="5000" /></label>
         </form>
         <div class="calc-results" aria-live="polite">
           <div><span>Target</span><strong id="target"></strong></div>
@@ -314,20 +320,20 @@ window.CALC = function (num, out, fmt) {
 };
 </script>"""),
     "net-worth-calculator": ("""
-        <form class="calc">
+        <form class="calc" toolname="net_worth_calculator" tooldescription="Compute net worth in Philippine pesos: total assets (cash, bank, investments, property, vehicles) minus total liabilities (credit cards, loans, other debts)." toolautosubmit>
           <fieldset><legend>What you own</legend>
-            <label>Cash and e-wallets (₱)<input id="cash" inputmode="decimal" value="10000" /></label>
-            <label>Bank savings and time deposits (₱)<input id="bank" inputmode="decimal" value="150000" /></label>
-            <label>Investments: stocks, UITFs, MP2 (₱)<input id="invest" inputmode="decimal" value="50000" /></label>
-            <label>Property, at resale value (₱)<input id="property" inputmode="decimal" value="0" /></label>
-            <label>Vehicles, at resale value (₱)<input id="vehicle" inputmode="decimal" value="0" /></label>
-            <label>Other assets (₱)<input id="otherA" inputmode="decimal" value="0" /></label>
+            <label>Cash and e-wallets (₱)<input id="cash" name="cash" inputmode="decimal" value="10000" /></label>
+            <label>Bank savings and time deposits (₱)<input id="bank" name="bank" inputmode="decimal" value="150000" /></label>
+            <label>Investments: stocks, UITFs, MP2 (₱)<input id="invest" name="invest" inputmode="decimal" value="50000" /></label>
+            <label>Property, at resale value (₱)<input id="property" name="property" inputmode="decimal" value="0" /></label>
+            <label>Vehicles, at resale value (₱)<input id="vehicle" name="vehicle" inputmode="decimal" value="0" /></label>
+            <label>Other assets (₱)<input id="otherA" name="otherAssets" inputmode="decimal" value="0" /></label>
           </fieldset>
           <fieldset><legend>What you owe</legend>
-            <label>Credit card balances (₱)<input id="cards" inputmode="decimal" value="15000" /></label>
-            <label>Home and car loan balances (₱)<input id="secured" inputmode="decimal" value="0" /></label>
-            <label>Personal and salary loans (₱)<input id="personal" inputmode="decimal" value="0" /></label>
-            <label>Other debts (₱)<input id="otherL" inputmode="decimal" value="0" /></label>
+            <label>Credit card balances (₱)<input id="cards" name="cards" inputmode="decimal" value="15000" /></label>
+            <label>Home and car loan balances (₱)<input id="secured" name="secured" inputmode="decimal" value="0" /></label>
+            <label>Personal and salary loans (₱)<input id="personal" name="personal" inputmode="decimal" value="0" /></label>
+            <label>Other debts (₱)<input id="otherL" name="otherDebts" inputmode="decimal" value="0" /></label>
           </fieldset>
         </form>
         <div class="calc-results" aria-live="polite">
@@ -345,19 +351,19 @@ window.CALC = function (num, out, fmt) {
 };
 </script>"""),
     "budget-calculator": ("""
-        <form class="calc">
-          <label>Monthly take-home pay (₱)<input id="pay" inputmode="decimal" value="30000" /></label>
-          <label>Needs (%)<input id="needs" inputmode="decimal" value="50" /></label>
-          <label>Wants (%)<input id="wants" inputmode="decimal" value="30" /></label>
-          <label>Savings and debt (%)<input id="savings" inputmode="decimal" value="20" /></label>
+        <form class="calc" toolname="budget_calculator" tooldescription="Split a monthly take-home pay in Philippine pesos into needs, wants and savings by percentage (default 50/30/20), per month and per semi-monthly payday." toolautosubmit>
+          <label>Monthly take-home pay (₱)<input id="pay" name="pay" inputmode="decimal" value="30000" /></label>
+          <label>Needs (%)<input id="needs" name="needs" inputmode="decimal" value="50" /></label>
+          <label>Wants (%)<input id="wants" name="wants" inputmode="decimal" value="30" /></label>
+          <label>Savings and debt (%)<input id="savings" name="savings" inputmode="decimal" value="20" /></label>
         </form>
         <p class="calc-note" id="check" aria-live="polite"></p>
         <div class="table-wrap"><table>
           <thead><tr><th></th><th>Per month</th><th>Per payday (15th and 30th)</th></tr></thead>
           <tbody>
-            <tr><td>Needs</td><td id="nM"></td><td id="nP"></td></tr>
-            <tr><td>Wants</td><td id="wM"></td><td id="wP"></td></tr>
-            <tr><td>Savings and debt</td><td id="sM"></td><td id="sP"></td></tr>
+            <tr><td>Needs</td><td id="needsMonthly"></td><td id="needsPerPayday"></td></tr>
+            <tr><td>Wants</td><td id="wantsMonthly"></td><td id="wantsPerPayday"></td></tr>
+            <tr><td>Savings and debt</td><td id="savingsMonthly"></td><td id="savingsPerPayday"></td></tr>
           </tbody>
         </table></div>""", r"""
 <script>
@@ -365,10 +371,10 @@ window.CALC = function (num, out, fmt) {
   var pay = num("pay"), n = num("needs"), w = num("wants"), s = num("savings");
   var total = n + w + s;
   out("check", total === 100 ? "" : "Your percentages add up to " + total + "%. Adjust them to total 100%.");
-  [["n", n], ["w", w], ["s", s]].forEach(function (p) {
+  [["needs", n], ["wants", w], ["savings", s]].forEach(function (p) {
     var m = pay * p[1] / 100;
-    out(p[0] + "M", fmt.format(m));
-    out(p[0] + "P", fmt.format(m / 2));
+    out(p[0] + "Monthly", fmt.format(m));
+    out(p[0] + "PerPayday", fmt.format(m / 2));
   });
 };
 </script>"""),
@@ -454,5 +460,32 @@ new_urls = ["learn/", "tools/"] + [f"learn/{a['slug']}/" for a in ARTICLES] + [f
 entries = "".join(f"  <url>\n    <loc>{BASE}/{u}</loc>\n    <lastmod>{REVIEWED}</lastmod>\n  </url>\n" for u in new_urls)
 sm = sm.replace("</urlset>", entries + "</urlset>")
 open(sm_path, "w").write(sm)
+
+# ---------------- llms.txt ----------------
+llms = [
+    "# EveryPeso",
+    "",
+    "> EveryPeso is a personal finance app for iPhone and iPad, made for the Philippines. It tracks expenses, budgets, "
+    "savings goals, bills, investments (PSE stocks, UITFs) and net worth, in pesos and other currencies. Free to use, "
+    "with an optional Pro subscription.",
+    "",
+    f"- App Store: {APP_URL}",
+    "",
+    "## App",
+    "",
+    f"- [Home]({BASE}/): features, screenshots and pricing",
+    f"- [User guide]({BASE}/guide.html): how to set up and use the app",
+    f"- [FAQ]({BASE}/faq.html): common questions about features, Pro, sync and data",
+    f"- [Contact]({BASE}/contact.html): support email and how to report a problem",
+    "",
+]
+for key, name, _ in TOPICS:
+    llms += [f"## Money tips: {name}", ""]
+    llms += [f"- [{a['title']}]({BASE}/learn/{a['slug']}/): {a['summary']}" for a in ARTICLES if a["topic"] == key]
+    llms.append("")
+llms += ["## Calculators", ""]
+llms += [f"- [{t['title']}]({BASE}/tools/{t['slug']}/): {t['summary']}" for t in TOOLS]
+llms += ["", "## Optional", "", f"- [Privacy policy]({BASE}/privacy-policy.html)", f"- [Terms of use]({BASE}/terms.html)", ""]
+write("llms.txt", "\n".join(llms))
 
 print(f"{len(ARTICLES)} articles, {len(TOOLS)} calculators, {len(REDIRECTS)} redirects, sitemap {sm.count('<loc>')} URLs")

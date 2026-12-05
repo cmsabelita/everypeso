@@ -102,20 +102,20 @@
         <h1>Net worth calculator</h1>
         <p class="lead">Add what you own, subtract what you owe, and see your net worth in pesos.</p>
 
-        <form class="calc">
+        <form class="calc" toolname="net_worth_calculator" tooldescription="Compute net worth in Philippine pesos: total assets (cash, bank, investments, property, vehicles) minus total liabilities (credit cards, loans, other debts)." toolautosubmit>
           <fieldset><legend>What you own</legend>
-            <label>Cash and e-wallets (₱)<input id="cash" inputmode="decimal" value="10000" /></label>
-            <label>Bank savings and time deposits (₱)<input id="bank" inputmode="decimal" value="150000" /></label>
-            <label>Investments: stocks, UITFs, MP2 (₱)<input id="invest" inputmode="decimal" value="50000" /></label>
-            <label>Property, at resale value (₱)<input id="property" inputmode="decimal" value="0" /></label>
-            <label>Vehicles, at resale value (₱)<input id="vehicle" inputmode="decimal" value="0" /></label>
-            <label>Other assets (₱)<input id="otherA" inputmode="decimal" value="0" /></label>
+            <label>Cash and e-wallets (₱)<input id="cash" name="cash" inputmode="decimal" value="10000" /></label>
+            <label>Bank savings and time deposits (₱)<input id="bank" name="bank" inputmode="decimal" value="150000" /></label>
+            <label>Investments: stocks, UITFs, MP2 (₱)<input id="invest" name="invest" inputmode="decimal" value="50000" /></label>
+            <label>Property, at resale value (₱)<input id="property" name="property" inputmode="decimal" value="0" /></label>
+            <label>Vehicles, at resale value (₱)<input id="vehicle" name="vehicle" inputmode="decimal" value="0" /></label>
+            <label>Other assets (₱)<input id="otherA" name="otherAssets" inputmode="decimal" value="0" /></label>
           </fieldset>
           <fieldset><legend>What you owe</legend>
-            <label>Credit card balances (₱)<input id="cards" inputmode="decimal" value="15000" /></label>
-            <label>Home and car loan balances (₱)<input id="secured" inputmode="decimal" value="0" /></label>
-            <label>Personal and salary loans (₱)<input id="personal" inputmode="decimal" value="0" /></label>
-            <label>Other debts (₱)<input id="otherL" inputmode="decimal" value="0" /></label>
+            <label>Credit card balances (₱)<input id="cards" name="cards" inputmode="decimal" value="15000" /></label>
+            <label>Home and car loan balances (₱)<input id="secured" name="secured" inputmode="decimal" value="0" /></label>
+            <label>Personal and salary loans (₱)<input id="personal" name="personal" inputmode="decimal" value="0" /></label>
+            <label>Other debts (₱)<input id="otherL" name="otherDebts" inputmode="decimal" value="0" /></label>
           </fieldset>
         </form>
         <div class="calc-results" aria-live="polite">
@@ -152,11 +152,17 @@ window.CALC = function (num, out, fmt) {
 (function () {
   var fmt = new Intl.NumberFormat("en-PH", { style: "currency", currency: "PHP", maximumFractionDigits: 0 });
   function num(id) { var v = parseFloat(String(document.getElementById(id).value).replace(/,/g, "")); return isFinite(v) && v > 0 ? v : 0; }
-  function out(id, text) { document.getElementById(id).textContent = text; }
+  var results = {};
+  function out(id, text) { results[id] = text; document.getElementById(id).textContent = text; }
   var form = document.querySelector("form.calc");
-  function run() { window.CALC(num, out, fmt); }
+  function run() { results = {}; window.CALC(num, out, fmt); }
   form.addEventListener("input", run);
-  form.addEventListener("submit", function (ev) { ev.preventDefault(); run(); });
+  form.addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    run();
+    // WebMCP: an AI agent that called this form as a tool gets the computed results back.
+    if (ev.agentInvoked) ev.respondWith(Promise.resolve(results));
+  });
   run();
 })();
 </script>

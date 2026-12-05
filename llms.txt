@@ -1,0 +1,50 @@
+# EveryPeso
+
+> EveryPeso is a personal finance app for iPhone and iPad, made for the Philippines. It tracks expenses, budgets, savings goals, bills, investments (PSE stocks, UITFs) and net worth, in pesos and other currencies. Free to use, with an optional Pro subscription.
+
+- App Store: https://apps.apple.com/app/id6755925451
+
+## App
+
+- [Home](https://everypeso.everyapp.site/): features, screenshots and pricing
+- [User guide](https://everypeso.everyapp.site/guide.html): how to set up and use the app
+- [FAQ](https://everypeso.everyapp.site/faq.html): common questions about features, Pro, sync and data
+- [Contact](https://everypeso.everyapp.site/contact.html): support email and how to report a problem
+
+## Money tips: Budgeting
+
+- [How to Budget a 15th and 30th Payday (Kinsenas at Katapusan)](https://everypeso.everyapp.site/learn/budget-15th-30th-payday/): Split your bills across both paydays, save first and stop running out before the next sweldo.
+- [The 50/30/20 Budget Rule in Pesos (With Examples)](https://everypeso.everyapp.site/learn/50-30-20-budget-rule/): Split your take-home pay into needs, wants and savings, with peso examples and when to adjust the split.
+- [How to Budget for Your Family as a Breadwinner](https://everypeso.everyapp.site/learn/family-budget/): Support your family without losing your own savings: a fixed padala, clear limits and a shared emergency plan.
+- [Where Does My Salary Go? How to Track Your Spending](https://everypeso.everyapp.site/learn/where-does-my-salary-go/): Track 30 days of spending to find out where your sweldo really goes, then fix the biggest leaks.
+
+## Money tips: Saving
+
+- [How to Build an Emergency Fund in the Philippines](https://everypeso.everyapp.site/learn/emergency-fund/): How much to save, where to keep it and how to build it from a regular salary.
+- [Paano Mag-ipon: How to Start Saving Money From Your Salary](https://everypeso.everyapp.site/learn/how-to-start-saving/): How to start your ipon from a small salary and keep adding to it.
+- [13th Month Pay in the Philippines: How It Works and How to Use It](https://everypeso.everyapp.site/learn/13th-month-pay/): Who gets it, how it's computed, when it's paid and how to split it.
+- [Where to Keep Your Savings: Digital Banks vs Traditional Banks](https://everypeso.everyapp.site/learn/where-to-keep-savings/): Digital banks, traditional banks and time deposits compared: interest, safety and access.
+
+## Money tips: Debt
+
+- [Utang: How to Start Paying Off Debt](https://everypeso.everyapp.site/learn/how-to-pay-off-debt/): List your utang, stop adding new debt and pay it off one debt at a time.
+- [Debt Snowball vs Debt Avalanche: Which Should You Use?](https://everypeso.everyapp.site/learn/debt-snowball-vs-avalanche/): Two ways to choose which debt to pay first, with a peso example and how to choose.
+- [Why Paying Only the Credit Card Minimum Keeps You in Debt](https://everypeso.everyapp.site/learn/credit-card-minimum-payment/): How credit card interest works, why minimums barely move your balance and how to get out faster.
+
+## Money tips: Net worth and investing
+
+- [How to Compute Your Net Worth (With a Peso Example)](https://everypeso.everyapp.site/learn/net-worth/): What counts as an asset or liability, a peso example, and why to track it every month.
+- [What Is a UITF? How Unit Investment Trust Funds Work](https://everypeso.everyapp.site/learn/what-is-uitf/): How unit investment trust funds work, the main types, NAVPU, fees and risks.
+- [Pag-IBIG MP2 Explained: How the Modified Pag-IBIG 2 Savings Works](https://everypeso.everyapp.site/learn/pag-ibig-mp2/): Who can join, how much to save, the 5-year term, dividends and payout options.
+- [How to Buy Stocks in the Philippines (PSE)](https://everypeso.everyapp.site/learn/how-to-buy-stocks-philippines/): Open a broker account, understand board lots and fees, and start investing in PSE stocks.
+
+## Calculators
+
+- [Emergency Fund Calculator (Philippines)](https://everypeso.everyapp.site/tools/emergency-fund-calculator/): How much you need for 3 to 6 months of expenses, and how long it takes to get there.
+- [Net Worth Calculator (Philippines)](https://everypeso.everyapp.site/tools/net-worth-calculator/): Add what you own, subtract what you owe, and see your net worth in pesos.
+- [50/30/20 Budget Calculator (Philippines)](https://everypeso.everyapp.site/tools/budget-calculator/): Split your take-home pay into needs, wants and savings, per month and per payday.
+
+## Optional
+
+- [Privacy policy](https://everypeso.everyapp.site/privacy-policy.html)
+- [Terms of use](https://everypeso.everyapp.site/terms.html)

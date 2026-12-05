@@ -102,13 +102,13 @@
         <h1>Emergency fund calculator</h1>
         <p class="lead">How much you need for 3 to 6 months of expenses, and how long it takes to get there.</p>
 
-        <form class="calc">
-          <label>Essential expenses per month (₱)<input id="essentials" inputmode="decimal" value="25000" /></label>
+        <form class="calc" toolname="emergency_fund_calculator" tooldescription="Compute an emergency fund target in Philippine pesos from monthly essential expenses and months to cover, and how long it takes to reach it at a monthly saving amount." toolautosubmit>
+          <label>Essential expenses per month (₱)<input id="essentials" name="essentials" inputmode="decimal" value="25000" /></label>
           <label>Months to cover
-            <select id="months"><option value="3">3 months</option><option value="4">4 months</option><option value="6" selected>6 months</option><option value="9">9 months</option><option value="12">12 months</option></select>
+            <select id="months" name="months"><option value="3">3 months</option><option value="4">4 months</option><option value="6" selected>6 months</option><option value="9">9 months</option><option value="12">12 months</option></select>
           </label>
-          <label>Already saved (₱)<input id="saved" inputmode="decimal" value="20000" /></label>
-          <label>You can save per month (₱)<input id="monthly" inputmode="decimal" value="5000" /></label>
+          <label>Already saved (₱)<input id="saved" name="saved" inputmode="decimal" value="20000" /></label>
+          <label>You can save per month (₱)<input id="monthly" name="monthly" inputmode="decimal" value="5000" /></label>
         </form>
         <div class="calc-results" aria-live="polite">
           <div><span>Target</span><strong id="target"></strong></div>
@@ -148,11 +148,17 @@ window.CALC = function (num, out, fmt) {
 (function () {
   var fmt = new Intl.NumberFormat("en-PH", { style: "currency", currency: "PHP", maximumFractionDigits: 0 });
   function num(id) { var v = parseFloat(String(document.getElementById(id).value).replace(/,/g, "")); return isFinite(v) && v > 0 ? v : 0; }
-  function out(id, text) { document.getElementById(id).textContent = text; }
+  var results = {};
+  function out(id, text) { results[id] = text; document.getElementById(id).textContent = text; }
   var form = document.querySelector("form.calc");
-  function run() { window.CALC(num, out, fmt); }
+  function run() { results = {}; window.CALC(num, out, fmt); }
   form.addEventListener("input", run);
-  form.addEventListener("submit", function (ev) { ev.preventDefault(); run(); });
+  form.addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    run();
+    // WebMCP: an AI agent that called this form as a tool gets the computed results back.
+    if (ev.agentInvoked) ev.respondWith(Promise.resolve(results));
+  });
   run();
 })();
 </script>

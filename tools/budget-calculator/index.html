@@ -102,19 +102,19 @@
         <h1>50/30/20 budget calculator</h1>
         <p class="lead">Split your take-home pay into needs, wants and savings, per month and per payday.</p>
 
-        <form class="calc">
-          <label>Monthly take-home pay (₱)<input id="pay" inputmode="decimal" value="30000" /></label>
-          <label>Needs (%)<input id="needs" inputmode="decimal" value="50" /></label>
-          <label>Wants (%)<input id="wants" inputmode="decimal" value="30" /></label>
-          <label>Savings and debt (%)<input id="savings" inputmode="decimal" value="20" /></label>
+        <form class="calc" toolname="budget_calculator" tooldescription="Split a monthly take-home pay in Philippine pesos into needs, wants and savings by percentage (default 50/30/20), per month and per semi-monthly payday." toolautosubmit>
+          <label>Monthly take-home pay (₱)<input id="pay" name="pay" inputmode="decimal" value="30000" /></label>
+          <label>Needs (%)<input id="needs" name="needs" inputmode="decimal" value="50" /></label>
+          <label>Wants (%)<input id="wants" name="wants" inputmode="decimal" value="30" /></label>
+          <label>Savings and debt (%)<input id="savings" name="savings" inputmode="decimal" value="20" /></label>
         </form>
         <p class="calc-note" id="check" aria-live="polite"></p>
         <div class="table-wrap"><table>
           <thead><tr><th></th><th>Per month</th><th>Per payday (15th and 30th)</th></tr></thead>
           <tbody>
-            <tr><td>Needs</td><td id="nM"></td><td id="nP"></td></tr>
-            <tr><td>Wants</td><td id="wM"></td><td id="wP"></td></tr>
-            <tr><td>Savings and debt</td><td id="sM"></td><td id="sP"></td></tr>
+            <tr><td>Needs</td><td id="needsMonthly"></td><td id="needsPerPayday"></td></tr>
+            <tr><td>Wants</td><td id="wantsMonthly"></td><td id="wantsPerPayday"></td></tr>
+            <tr><td>Savings and debt</td><td id="savingsMonthly"></td><td id="savingsPerPayday"></td></tr>
           </tbody>
         </table></div>
         <p class="updated">Results are estimates for planning, not financial advice. Nothing you type leaves your browser.</p>
@@ -137,10 +137,10 @@ window.CALC = function (num, out, fmt) {
   var pay = num("pay"), n = num("needs"), w = num("wants"), s = num("savings");
   var total = n + w + s;
   out("check", total === 100 ? "" : "Your percentages add up to " + total + "%. Adjust them to total 100%.");
-  [["n", n], ["w", w], ["s", s]].forEach(function (p) {
+  [["needs", n], ["wants", w], ["savings", s]].forEach(function (p) {
     var m = pay * p[1] / 100;
-    out(p[0] + "M", fmt.format(m));
-    out(p[0] + "P", fmt.format(m / 2));
+    out(p[0] + "Monthly", fmt.format(m));
+    out(p[0] + "PerPayday", fmt.format(m / 2));
   });
 };
 </script>
@@ -149,11 +149,17 @@ window.CALC = function (num, out, fmt) {
 (function () {
   var fmt = new Intl.NumberFormat("en-PH", { style: "currency", currency: "PHP", maximumFractionDigits: 0 });
   function num(id) { var v = parseFloat(String(document.getElementById(id).value).replace(/,/g, "")); return isFinite(v) && v > 0 ? v : 0; }
-  function out(id, text) { document.getElementById(id).textContent = text; }
+  var results = {};
+  function out(id, text) { results[id] = text; document.getElementById(id).textContent = text; }
   var form = document.querySelector("form.calc");
-  function run() { window.CALC(num, out, fmt); }
+  function run() { results = {}; window.CALC(num, out, fmt); }
   form.addEventListener("input", run);
-  form.addEventListener("submit", function (ev) { ev.preventDefault(); run(); });
+  form.addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    run();
+    // WebMCP: an AI agent that called this form as a tool gets the computed results back.
+    if (ev.agentInvoked) ev.respondWith(Promise.resolve(results));
+  });
   run();
 })();
 </script>
