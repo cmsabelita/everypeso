@@ -3,572 +3,420 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
+    <title>EveryPeso: Expense Tracker, Budget &amp; Net Worth App for Filipinos</title>
+    <meta
+      name="description"
+      content="Track your gastos, set budgets, build your ipon and watch your net worth grow. EveryPeso is a peso-first personal finance app for iPhone with receipt scanning, bills reminders and PSE and UITF investment tracking."
     />
-    <title>EveryPeso - Privacy & Contact</title>
-    <style>
-      * {
-        margin: 0;
-        padding: 0;
-        box-sizing: border-box;
-        font-family: "Open Sans", sans-serif;
-      }
+    <link rel="canonical" href="https://cmsabelita.github.io/everypeso/" />
+    <meta name="apple-itunes-app" content="app-id=6755925451" />
+    <meta name="theme-color" content="#121212" />
 
-      body {
-        background: #f5f7fa;
-        min-height: 100vh;
-        padding: 0;
-        color: #1f2937;
-        line-height: 1.6;
-      }
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="EveryPeso" />
+    <meta property="og:locale" content="en_PH" />
+    <link rel="manifest" href="site.webmanifest" />
+    <meta property="og:title" content="EveryPeso: Expense Tracker, Budget &amp; Net Worth for Filipinos" />
+    <meta
+      property="og:description"
+      content="Track every peso: expenses, budgets, savings goals, bills and investments in one app."
+    />
+    <meta property="og:url" content="https://cmsabelita.github.io/everypeso/" />
+    <meta property="og:image" content="https://cmsabelita.github.io/everypeso/assets/img/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="EveryPeso: expense tracker, budget and net worth for Filipinos, with the app home screen" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image:alt" content="EveryPeso: expense tracker, budget and net worth for Filipinos, with the app home screen" />
 
-      .container {
-        max-width: 1200px;
-        margin: 0 auto;
-        background: #f5f7fa;
-        min-height: 100vh;
-        position: relative;
-        padding: 0 40px;
-      }
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png" />
+    <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png" />
+    <link rel="stylesheet" href="assets/css/site.css" />
 
-      .header {
-        background: white;
-        border-bottom: 1px solid #e5e5ea;
-        padding: 32px 0;
-        margin-bottom: 40px;
-        position: sticky;
-        top: 0;
-        z-index: 100;
-        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
-      }
-
-      .header-content {
-        max-width: 1200px;
-        margin: 0 auto;
-        padding: 0 40px;
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-      }
-
-      .page-title {
-        font-size: 42px;
-        font-weight: 700;
-        color: #1f2937;
-        letter-spacing: -1px;
-        line-height: 1.2;
-      }
-
-      .nav-links {
-        display: flex;
-        gap: 24px;
-        align-items: center;
-      }
-
-      .nav-link {
-        font-size: 16px;
-        font-weight: 500;
-        color: #374151;
-        text-decoration: none;
-        padding: 8px 16px;
-        border-radius: 6px;
-        transition: all 0.2s ease;
-      }
-
-      .nav-link:hover {
-        background: #f3f4f6;
-        color: #1f2937;
-      }
-
-      .content {
-        padding: 0 0 60px;
-        display: grid;
-        grid-template-columns: 1fr;
-        gap: 24px;
-      }
-
-      .hero-section {
-        background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
-        border-radius: 12px;
-        padding: 60px 40px;
-        margin-bottom: 0;
-        color: white;
-        text-align: center;
-        box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);
-      }
-
-      .hero-title {
-        font-size: 48px;
-        font-weight: 700;
-        color: white;
-        letter-spacing: -1px;
-        line-height: 1.2;
-        margin-bottom: 16px;
-      }
-
-      .hero-subtitle {
-        font-size: 20px;
-        font-weight: 400;
-        color: rgba(255, 255, 255, 0.9);
-        line-height: 1.6;
-        max-width: 600px;
-        margin: 0 auto;
-      }
-
-      .intro-section {
-        background: white;
-        border-radius: 12px;
-        padding: 40px;
-        margin-bottom: 0;
-        border: 1px solid #e5e5ea;
-        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
-      }
-
-      .intro-text {
-        font-size: 18px;
-        font-weight: 400;
-        color: #1f2937;
-        line-height: 1.7;
-        letter-spacing: -0.2px;
-      }
-
-      .section {
-        background: white;
-        border-radius: 12px;
-        padding: 40px;
-        margin-bottom: 0;
-        border: 1px solid #e5e5ea;
-        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
-      }
-
-      .section-title {
-        font-size: 28px;
-        font-weight: 700;
-        color: #1f2937;
-        letter-spacing: -0.5px;
-        margin-bottom: 24px;
-        line-height: 1.3;
-      }
-
-      .section-text {
-        font-size: 16px;
-        font-weight: 400;
-        color: #374151;
-        line-height: 1.8;
-        letter-spacing: -0.1px;
-        margin-bottom: 20px;
-      }
-
-      .section-text:last-child {
-        margin-bottom: 0;
-      }
-
-      .section-text strong {
-        font-weight: 600;
-        color: #1f2937;
-      }
-
-      .highlight-box {
-        background: #f9fafb;
-        border-left: 4px solid #2563eb;
-        border-radius: 8px;
-        padding: 24px;
-        margin: 24px 0;
-      }
-
-      .highlight-box .section-text {
-        margin-bottom: 0;
-        font-size: 16px;
-        color: #374151;
-      }
-
-      .list {
-        list-style: none;
-        padding: 0;
-        margin: 20px 0;
-      }
-
-      .list-item {
-        font-size: 16px;
-        font-weight: 400;
-        color: #374151;
-        line-height: 1.8;
-        letter-spacing: -0.1px;
-        padding-left: 28px;
-        position: relative;
-        margin-bottom: 16px;
-      }
-
-      .list-item:last-child {
-        margin-bottom: 0;
-      }
-
-      .list-item::before {
-        content: "•";
-        position: absolute;
-        left: 12px;
-        color: #6b7280;
-        font-weight: 600;
-        font-size: 18px;
-      }
-
-      .contact-section {
-        background: white;
-        border-radius: 12px;
-        padding: 40px;
-        margin-bottom: 0;
-        border: 1px solid #e5e5ea;
-        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
-      }
-
-      .contact-info {
-        margin-top: 32px;
-      }
-
-      .contact-item {
-        font-size: 18px;
-        font-weight: 400;
-        color: #374151;
-        line-height: 1.8;
-        margin-bottom: 24px;
-      }
-
-      .contact-item strong {
-        font-weight: 600;
-        color: #1f2937;
-        display: block;
-        margin-bottom: 8px;
-      }
-
-      .email-link {
-        display: inline-block;
-        font-size: 20px;
-        font-weight: 600;
-        color: #2563eb;
-        text-decoration: none;
-        padding: 16px 32px;
-        background: #eff6ff;
-        border-radius: 8px;
-        border: 2px solid #2563eb;
-        transition: all 0.2s ease;
-        margin-top: 8px;
-      }
-
-      .email-link:hover {
-        background: #2563eb;
-        color: white;
-        transform: translateY(-2px);
-        box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
-      }
-
-      .email-link:active {
-        transform: translateY(0);
-      }
-
-      .link-button {
-        display: inline-block;
-        font-size: 16px;
-        font-weight: 600;
-        color: #2563eb;
-        text-decoration: none;
-        padding: 12px 24px;
-        background: #eff6ff;
-        border-radius: 8px;
-        border: 2px solid #2563eb;
-        transition: all 0.2s ease;
-        margin-top: 16px;
-      }
-
-      .link-button:hover {
-        background: #2563eb;
-        color: white;
-        transform: translateY(-2px);
-        box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
-      }
-
-      .link-button:active {
-        transform: translateY(0);
-      }
-
-      .two-column {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 24px;
-        margin-top: 24px;
-      }
-
-      @media (max-width: 768px) {
-        .container {
-          padding: 0 20px;
-        }
-
-        .header {
-          padding: 24px 0;
-          margin-bottom: 32px;
-        }
-
-        .header-content {
-          padding: 0 20px;
-          flex-direction: column;
-          align-items: flex-start;
-          gap: 16px;
-        }
-
-        .page-title {
-          font-size: 32px;
-        }
-
-        .nav-links {
-          width: 100%;
-          flex-wrap: wrap;
-        }
-
-        .hero-section {
-          padding: 40px 28px;
-        }
-
-        .hero-title {
-          font-size: 36px;
-        }
-
-        .hero-subtitle {
-          font-size: 18px;
-        }
-
-        .content {
-          gap: 20px;
-          padding-bottom: 40px;
-        }
-
-        .section,
-        .intro-section,
-        .contact-section {
-          padding: 28px;
-          border-radius: 10px;
-        }
-
-        .section-title {
-          font-size: 24px;
-        }
-
-        .email-link {
-          font-size: 18px;
-          padding: 14px 28px;
-        }
-
-        .two-column {
-          grid-template-columns: 1fr;
-        }
-      }
-
-      @media (max-width: 480px) {
-        .container {
-          padding: 0 16px;
-        }
-
-        .header-content {
-          padding: 0 16px;
-        }
-
-        .page-title {
-          font-size: 28px;
-        }
-
-        .hero-section {
-          padding: 32px 24px;
-        }
-
-        .hero-title {
-          font-size: 28px;
-        }
-
-        .hero-subtitle {
-          font-size: 16px;
-        }
-
-        .section,
-        .intro-section,
-        .contact-section {
-          padding: 24px;
-        }
-
-        .email-link {
-          font-size: 16px;
-          padding: 12px 24px;
-          display: block;
-          text-align: center;
-        }
-      }
-    </style>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "MobileApplication",
+  "name": "EveryPeso",
+  "operatingSystem": "iOS",
+  "applicationCategory": "FinanceApplication",
+  "inLanguage": "en",
+  "description": "Peso-first personal finance app for Filipinos: expense tracking, budgets, savings goals, bills reminders, receipt scanning, net worth and investment tracking.",
+  "url": "https://cmsabelita.github.io/everypeso/",
+  "downloadUrl": "https://apps.apple.com/app/id6755925451",
+  "installUrl": "https://apps.apple.com/app/id6755925451",
+  "image": "https://cmsabelita.github.io/everypeso/assets/img/og-image.png",
+  "screenshot": ["https://cmsabelita.github.io/everypeso/assets/img/ep-home-dark.jpg", "https://cmsabelita.github.io/everypeso/assets/img/ep-accounts-dark.jpg", "https://cmsabelita.github.io/everypeso/assets/img/ep-budgets-dark.jpg", "https://cmsabelita.github.io/everypeso/assets/img/ep-goals-dark.jpg", "https://cmsabelita.github.io/everypeso/assets/img/ep-schedules-dark.jpg", "https://cmsabelita.github.io/everypeso/assets/img/ep-investments-dark.jpg"],
+  "featureList": [
+    "Expense and income tracking",
+    "AI receipt scanning",
+    "Net worth tracker",
+    "Monthly budgets",
+    "Savings and emergency fund goals",
+    "Bills and payday reminders",
+    "PSE stock and UITF tracking",
+    "Monthly and yearly wrap-ups",
+    "Home Screen widgets",
+    "CSV and JSON export"
+  ],
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "PHP"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "EveryPeso",
+    "url": "https://cmsabelita.github.io/everypeso/"
+  }
+}
+    </script>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "EveryPeso",
+  "url": "https://cmsabelita.github.io/everypeso/",
+  "logo": "https://cmsabelita.github.io/everypeso/assets/img/icon-192.png",
+  "email": "cmsabelita@gmail.com",
+  "sameAs": [
+    "https://apps.apple.com/app/id6755925451"
+  ]
+}
+    </script>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "EveryPeso",
+  "url": "https://cmsabelita.github.io/everypeso/",
+  "inLanguage": "en"
+}
+    </script>
   </head>
   <body>
-    <div class="header">
-      <div class="header-content">
-        <h1 class="page-title">EveryPeso</h1>
-        <div class="nav-links">
-          <a href="privacy-policy.html" class="nav-link">Privacy Policy</a>
-          <a href="terms.html" class="nav-link">Terms of Use</a>
-          <a href="contact.html" class="nav-link">Contact</a>
-        </div>
-      </div>
-    </div>
-
-    <div class="container">
-      <div class="content">
-        <!-- Hero Section -->
-        <div class="hero-section">
-          <h1 class="hero-title">Welcome to EveryPeso</h1>
-          <p class="hero-subtitle">
-            Your personal finance tracking app. Learn about our privacy practices
-            and how to get in touch with us.
-          </p>
-        </div>
-
-        <!-- Introduction -->
-        <div class="intro-section">
-          <p class="intro-text">
-            EveryPeso is committed to protecting your privacy and providing you
-            with a secure financial tracking experience. This page provides you
-            with essential information about our privacy policy and contact
-            details.
-          </p>
-        </div>
-
-        <!-- Privacy Policy Overview -->
-        <div class="section">
-          <h2 class="section-title">Privacy Policy Overview</h2>
-          <p class="section-text">
-            Your privacy is important to us. EveryPeso is designed with privacy
-            as a core principle. Here are the key points of our privacy policy:
-          </p>
-
-          <div class="highlight-box">
-            <p class="section-text">
-              <strong
-                >We do not collect any personal identifying information such as
-                names, email addresses, phone numbers, or other personally
-                identifiable information.</strong
-              >
-            </p>
-          </div>
-
-          <h3 class="section-subtitle" style="font-size: 20px; font-weight: 600; color: #1f2937; letter-spacing: -0.3px; margin-top: 28px; margin-bottom: 16px; line-height: 1.4;">
-            Data Storage
-          </h3>
-          <p class="section-text">
-            All your financial data is stored locally on your device using
-            SQLite database technology. This means:
-          </p>
-          <ul class="list">
-            <li class="list-item">
-              Your data never leaves your device unless you explicitly choose to
-              share or export it
-            </li>
-            <li class="list-item">
-              We do not transmit your financial information to external servers
-            </li>
-            <li class="list-item">
-              Your data is stored securely on your device's local storage
-            </li>
-          </ul>
-
-          <h3 class="section-subtitle" style="font-size: 20px; font-weight: 600; color: #1f2937; letter-spacing: -0.3px; margin-top: 28px; margin-bottom: 16px; line-height: 1.4;">
-            No Third-Party Sharing
-          </h3>
-          <div class="highlight-box">
-            <p class="section-text">
-              <strong
-                >We do not share, sell, or disclose your personal or financial
-                information to third parties.</strong
-              >
-              Your data remains on your device and is not transmitted to
-              external servers.
-            </p>
-          </div>
-
-          <h3 class="section-subtitle" style="font-size: 20px; font-weight: 600; color: #1f2937; letter-spacing: -0.3px; margin-top: 28px; margin-bottom: 16px; line-height: 1.4;">
-            Your Rights
-          </h3>
-          <p class="section-text">You have full control over your data:</p>
-          <ul class="list">
-            <li class="list-item">
-              <strong>Access:</strong> View all your data directly within the
-              App
-            </li>
-            <li class="list-item">
-              <strong>Modification:</strong> Update, edit, or delete your
-              accounts, transactions, and other data at any time
-            </li>
-            <li class="list-item">
-              <strong>Deletion:</strong> Delete individual items or reset all
-              App data through the App's settings
-            </li>
-            <li class="list-item">
-              <strong>Export:</strong> Export your data using the App's export
-              features
-            </li>
-          </ul>
-
-          <a href="privacy-policy.html" class="link-button"
-            >Read Full Privacy Policy →</a
+    <header class="site-header">
+      <div class="wrap">
+        <a class="brand" href="index.html">
+          <img src="assets/img/icon-192.png" alt="" width="32" height="32" />
+          EveryPeso
+        </a>
+        <nav class="site-nav" aria-label="Main">
+          <a href="#features" class="hide-sm">Features</a>
+          <a href="guide.html" class="hide-sm">Guide</a>
+          <a href="faq.html">FAQ</a>
+          <a
+            class="btn-store small"
+            href="https://apps.apple.com/app/id6755925451"
+            aria-label="Download EveryPeso on the App Store"
           >
-        </div>
-
-        <!-- Contact Information -->
-        <div class="contact-section">
-          <h2 class="section-title">Contact Us</h2>
-          <p class="section-text">
-            Have questions, feedback, or concerns? We'd love to hear from you!
-            Get in touch with us through the following:
-          </p>
-          <div class="contact-info">
-            <div class="contact-item">
-              <strong>Email Address</strong>
-              <a href="mailto:cmsabelita@gmail.com" class="email-link">
-                cmsabelita@gmail.com
-              </a>
-            </div>
-            <div class="contact-item">
-              <strong>Owner</strong>
-              cmsabelita
-            </div>
-          </div>
-          <a href="contact.html" class="link-button">Visit Contact Page →</a>
-        </div>
-
-        <!-- Quick Links -->
-        <div class="section">
-          <h2 class="section-title">Quick Links</h2>
-          <div class="two-column">
-            <div>
-              <h3 class="section-subtitle" style="font-size: 20px; font-weight: 600; color: #1f2937; letter-spacing: -0.3px; margin-top: 0; margin-bottom: 12px; line-height: 1.4;">
-                Privacy Policy
-              </h3>
-              <p class="section-text">
-                Read our complete privacy policy to understand how we handle
-                your data and protect your privacy.
-              </p>
-              <a href="privacy-policy.html" class="link-button"
-                >View Privacy Policy →</a
-              >
-            </div>
-            <div>
-              <h3 class="section-subtitle" style="font-size: 20px; font-weight: 600; color: #1f2937; letter-spacing: -0.3px; margin-top: 0; margin-bottom: 12px; line-height: 1.4;">
-                Contact Information
-              </h3>
-              <p class="section-text">
-                Need to reach out? Visit our contact page for all the ways to
-                get in touch with us.
-              </p>
-              <a href="contact.html" class="link-button">View Contact Page →</a>
-            </div>
-          </div>
-        </div>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"
+              />
+            </svg>
+            <strong>Get the app</strong>
+          </a>
+        </nav>
       </div>
-    </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="wrap">
+          <div>
+            <span class="eyebrow">Personal finance app for Filipinos</span>
+            <h1>Track every peso. Watch your net worth grow.</h1>
+            <p class="lead">
+              Log your gastos in seconds, set budgets, build your ipon and see all your accounts
+              in one place, from cash and digital banks to credit cards, loans and investments.
+            </p>
+            <a
+              class="btn-store"
+              href="https://apps.apple.com/app/id6755925451"
+              aria-label="Download EveryPeso on the App Store"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"
+                />
+              </svg>
+              <span><small>Download on the</small><strong>App Store</strong></span>
+            </a>
+            <p class="hero-note">Free to use. For iPhone and iPad.</p>
+          </div>
+          <div class="phone">
+            <img
+              src="assets/img/ep-home-dark.jpg"
+              width="560"
+              height="1217"
+              fetchpriority="high"
+              alt="EveryPeso home screen showing total net worth of ₱2,444,895, account cards and today's transactions"
+            />
+          </div>
+        </div>
+      </section>
+
+      <section id="features">
+        <div class="wrap">
+          <h2>Everything your money needs, in one app</h2>
+          <p class="section-lead">
+            Built peso-first for how Filipinos actually manage money: payday on the 15th and 30th,
+            digital banks, time deposits, PSE stocks and UITFs.
+          </p>
+          <div class="grid">
+            <div class="card">
+              <div class="icon" aria-hidden="true">🧾</div>
+              <h3>Expense tracker</h3>
+              <p>Record income, expenses and transfers in seconds, with your own categories and a full searchable history.</p>
+            </div>
+            <div class="card">
+              <div class="icon" aria-hidden="true">📸</div>
+              <h3>Receipt scanning</h3>
+              <p>Snap a receipt and the amount, merchant and category are filled in for you. Review it, then save.</p>
+            </div>
+            <div class="card">
+              <div class="icon" aria-hidden="true">📈</div>
+              <h3>Net worth tracker</h3>
+              <p>See your assets, liabilities and net worth at a glance, with a chart of how it changes over time.</p>
+            </div>
+            <div class="card">
+              <div class="icon" aria-hidden="true">🎯</div>
+              <h3>Budgets and ipon goals</h3>
+              <p>Set monthly budgets, save toward goals like your emergency fund, and link goals to the accounts that fund them.</p>
+            </div>
+            <div class="card">
+              <div class="icon" aria-hidden="true">🔔</div>
+              <h3>Bills and payday reminders</h3>
+              <p>Schedule bills, subscriptions and paychecks with reminders. Interest on savings accounts is credited automatically.</p>
+            </div>
+            <div class="card">
+              <div class="icon" aria-hidden="true">💹</div>
+              <h3>Investments</h3>
+              <p>Track PSE stocks, UITFs and savings, and log dividends, interest and rental income in one portfolio.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div class="wrap">
+          <h2>See where your money goes</h2>
+          <p class="section-lead">
+            Charts, Money Flow, monthly and yearly wrap-ups, and Home Screen widgets keep your
+            finances one glance away. In dark mode or light.
+          </p>
+          <div class="theme-toggle" role="group" aria-label="Screenshot theme">
+            <button type="button" data-theme="dark" aria-pressed="true">Dark</button>
+            <button type="button" data-theme="light" aria-pressed="false">Light</button>
+          </div>
+          <div class="slideshow" role="region" aria-roledescription="carousel" aria-label="App screenshots">
+            <div class="slides" id="slides" tabindex="0">
+              <figure class="slide" role="group" aria-roledescription="slide" aria-label="1 of 9: Net worth at a glance">
+                <div class="phone">
+                  <img src="assets/img/ep-home-dark.jpg" data-dark="assets/img/ep-home-dark.jpg" data-light="assets/img/ep-home-light.jpg" width="560" height="1217" alt="Home screen with total net worth, assets, liabilities, account cards and recent transactions" />
+                </div>
+                <figcaption>Net worth at a glance</figcaption>
+              </figure>
+              <figure class="slide" role="group" aria-roledescription="slide" aria-label="2 of 9: All your accounts">
+                <div class="phone">
+                  <img src="assets/img/ep-accounts-dark.jpg" data-dark="assets/img/ep-accounts-dark.jpg" data-light="assets/img/ep-accounts-light.jpg" width="560" height="1217" alt="Accounts grouped into savings and investments, including banks, time deposits, cash and GCash" />
+                </div>
+                <figcaption>All your accounts</figcaption>
+              </figure>
+              <figure class="slide" role="group" aria-roledescription="slide" aria-label="3 of 9: Budgets that keep up">
+                <div class="phone">
+                  <img src="assets/img/ep-budgets-dark.jpg" data-dark="assets/img/ep-budgets-dark.jpg" data-light="assets/img/ep-budgets-light.jpg" width="560" height="1217" alt="Monthly spending against budget with category limits for transportation, dining out and groceries" />
+                </div>
+                <figcaption>Budgets that keep up</figcaption>
+              </figure>
+              <figure class="slide" role="group" aria-roledescription="slide" aria-label="4 of 9: Goals like your emergency fund">
+                <div class="phone">
+                  <img src="assets/img/ep-goals-dark.jpg" data-dark="assets/img/ep-goals-dark.jpg" data-light="assets/img/ep-goals-light.jpg" width="560" height="1217" alt="Savings goals with progress, including retirement, education and an emergency fund" />
+                </div>
+                <figcaption>Goals like your emergency fund</figcaption>
+              </figure>
+              <figure class="slide" role="group" aria-roledescription="slide" aria-label="5 of 9: Bills and paydays on a calendar">
+                <div class="phone">
+                  <img src="assets/img/ep-schedules-dark.jpg" data-dark="assets/img/ep-schedules-dark.jpg" data-light="assets/img/ep-schedules-light.jpg" width="560" height="1217" loading="lazy" alt="Calendar of scheduled income and bills with monthly earnings summary" />
+                </div>
+                <figcaption>Bills and paydays on a calendar</figcaption>
+              </figure>
+              <figure class="slide" role="group" aria-roledescription="slide" aria-label="6 of 9: PSE stocks, UITFs and yield">
+                <div class="phone">
+                  <img src="assets/img/ep-investments-dark.jpg" data-dark="assets/img/ep-investments-dark.jpg" data-light="assets/img/ep-investments-light.jpg" width="560" height="1217" loading="lazy" alt="Investment portfolio with allocation, annual income, average yield and monthly income chart" />
+                </div>
+                <figcaption>PSE stocks, UITFs and yield</figcaption>
+              </figure>
+              <figure class="slide" role="group" aria-roledescription="slide" aria-label="7 of 9: Log an expense in seconds">
+                <div class="phone">
+                  <img src="assets/img/ep-new-expense-dark.jpg" data-dark="assets/img/ep-new-expense-dark.jpg" data-light="assets/img/ep-new-expense-light.jpg" width="560" height="1217" loading="lazy" alt="New expense form with a Scan receipt button" />
+                </div>
+                <figcaption>Log an expense in seconds</figcaption>
+              </figure>
+              <figure class="slide" role="group" aria-roledescription="slide" aria-label="8 of 9: Scan a receipt instead of typing">
+                <div class="phone">
+                  <img src="assets/img/ep-scan-dark.jpg" data-dark="assets/img/ep-scan-dark.jpg" data-light="assets/img/ep-scan-light.jpg" width="560" height="1217" loading="lazy" alt="Prompt to allow the camera to scan receipts, with 5 free scans a month" />
+                </div>
+                <figcaption>Scan a receipt instead of typing</figcaption>
+              </figure>
+              <figure class="slide" role="group" aria-roledescription="slide" aria-label="9 of 9: See every payout">
+                <div class="phone">
+                  <img src="assets/img/ep-month-income-dark.jpg" data-dark="assets/img/ep-month-income-dark.jpg" data-light="assets/img/ep-month-income-light.jpg" width="560" height="1217" loading="lazy" alt="Monthly income breakdown with rental, interest and stock dividends" />
+                </div>
+                <figcaption>See every payout</figcaption>
+              </figure>
+            </div>
+            <div class="slide-controls">
+              <button type="button" class="slide-btn" id="slide-prev" aria-label="Previous screenshots">‹</button>
+              <div class="slide-dots" id="slide-dots"></div>
+              <button type="button" class="slide-btn" id="slide-next" aria-label="Next screenshots">›</button>
+            </div>
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="pricing">
+        <div class="wrap">
+          <h2>Free to start</h2>
+          <p class="section-lead">Everything you need to track your money is free. Go Pro when you need more.</p>
+          <div class="pricing">
+            <div class="card">
+              <h3>Free</h3>
+              <ul>
+                <li>Up to 5 accounts</li>
+                <li>5 receipt scans a month</li>
+                <li>Budgets, goals, bills and reminders</li>
+                <li>Charts, Money Flow and wrap-ups</li>
+              </ul>
+            </div>
+            <div class="card pro">
+              <h3>EveryPeso Pro</h3>
+              <ul>
+                <li>Unlimited accounts</li>
+                <li>Unlimited receipt scans</li>
+                <li>The full Investments page</li>
+                <li>Yearly plan with a 7-day free trial when available, or a one-time Unlimited purchase</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="privacy">
+        <div class="wrap">
+          <h2>Your data, your phone</h2>
+          <p class="section-lead">
+            Your accounts and transactions are stored on your device. Signing in is optional; if
+            you sign in, your data syncs to your EveryPeso account. Receipt scanning and AI
+            features send only what is needed to process your request. You can export everything
+            as CSV or JSON at any time.
+          </p>
+          <a href="privacy-policy.html">Read the privacy policy</a>
+        </div>
+      </section>
+
+      <section>
+        <div class="wrap">
+          <div class="cta">
+            <h2>Start tracking every peso today</h2>
+            <p>Set up takes a few minutes with the guided setup. Free on the App Store.</p>
+            <a
+              class="btn-store"
+              href="https://apps.apple.com/app/id6755925451"
+              aria-label="Download EveryPeso on the App Store"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"
+                />
+              </svg>
+              <span><small>Download on the</small><strong>App Store</strong></span>
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <span>© 2026 EveryPeso</span>
+        <nav aria-label="Footer">
+          <a href="guide.html">User Guide</a>
+          <a href="faq.html">FAQ</a>
+          <a href="contact.html">Contact</a>
+          <a href="privacy-policy.html">Privacy Policy</a>
+          <a href="terms.html">Terms of Use</a>
+        </nav>
+      </div>
+    </footer>
+    <script>
+      (function () {
+        var track = document.getElementById("slides");
+        var slides = track.querySelectorAll(".slide");
+        var dots = document.getElementById("slide-dots");
+        var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+        function perView() {
+          return Math.max(1, Math.round(track.clientWidth / slides[0].getBoundingClientRect().width));
+        }
+        function pageCount() {
+          return Math.ceil(slides.length / perView());
+        }
+        function currentPage() {
+          return Math.round(track.scrollLeft / track.clientWidth);
+        }
+        function goTo(page) {
+          var count = pageCount();
+          page = ((page % count) + count) % count;
+          track.scrollTo({ left: slides[Math.min(page * perView(), slides.length - 1)].offsetLeft - slides[0].offsetLeft, behavior: reduceMotion ? "auto" : "smooth" });
+        }
+        function renderDots() {
+          dots.innerHTML = "";
+          for (var i = 0; i < pageCount(); i++) {
+            var b = document.createElement("button");
+            b.type = "button";
+            b.setAttribute("aria-label", "Go to screenshot group " + (i + 1));
+            b.addEventListener("click", goTo.bind(null, i));
+            dots.appendChild(b);
+          }
+          updateDots();
+        }
+        function updateDots() {
+          var page = currentPage();
+          Array.prototype.forEach.call(dots.children, function (d, i) {
+            d.setAttribute("aria-current", i === page ? "true" : "false");
+          });
+        }
+
+        document.getElementById("slide-prev").addEventListener("click", function () { goTo(currentPage() - 1); });
+        document.getElementById("slide-next").addEventListener("click", function () { goTo(currentPage() + 1); });
+        track.addEventListener("scroll", function () { window.requestAnimationFrame(updateDots); });
+        window.addEventListener("resize", renderDots);
+        renderDots();
+
+        document.querySelectorAll(".theme-toggle button").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            var theme = btn.getAttribute("data-theme");
+            document.querySelectorAll(".theme-toggle button").forEach(function (b) {
+              b.setAttribute("aria-pressed", b === btn ? "true" : "false");
+            });
+            track.querySelectorAll("img[data-" + theme + "]").forEach(function (img) {
+              img.src = img.getAttribute("data-" + theme);
+            });
+          });
+        });
+
+        // Auto-advance, paused while the visitor hovers, focuses or touches the slideshow.
+        if (!reduceMotion) {
+          var paused = false;
+          var region = track.parentElement;
+          ["mouseenter", "focusin", "touchstart"].forEach(function (e) { region.addEventListener(e, function () { paused = true; }, { passive: true }); });
+          ["mouseleave", "focusout"].forEach(function (e) { region.addEventListener(e, function () { paused = false; }); });
+          setInterval(function () { if (!paused && !document.hidden) goTo(currentPage() + 1); }, 4000);
+        }
+      })();
+    </script>
   </body>
 </html>

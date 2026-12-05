@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://cmsabelita.github.io/everypeso/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <image:image><image:loc>https://cmsabelita.github.io/everypeso/assets/img/ep-home-dark.jpg</image:loc></image:image>
+    <image:image><image:loc>https://cmsabelita.github.io/everypeso/assets/img/ep-accounts-dark.jpg</image:loc></image:image>
+    <image:image><image:loc>https://cmsabelita.github.io/everypeso/assets/img/ep-budgets-dark.jpg</image:loc></image:image>
+    <image:image><image:loc>https://cmsabelita.github.io/everypeso/assets/img/ep-goals-dark.jpg</image:loc></image:image>
+    <image:image><image:loc>https://cmsabelita.github.io/everypeso/assets/img/ep-schedules-dark.jpg</image:loc></image:image>
+    <image:image><image:loc>https://cmsabelita.github.io/everypeso/assets/img/ep-investments-dark.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://cmsabelita.github.io/everypeso/guide.html</loc>
+    <lastmod>2026-12-04</lastmod>
+  </url>
+  <url>
+    <loc>https://cmsabelita.github.io/everypeso/faq.html</loc>
+    <lastmod>2026-12-04</lastmod>
+  </url>
+  <url>
+    <loc>https://cmsabelita.github.io/everypeso/contact.html</loc>
+    <lastmod>2026-12-04</lastmod>
+  </url>
+  <url>
+    <loc>https://cmsabelita.github.io/everypeso/privacy-policy.html</loc>
+    <lastmod>2026-12-04</lastmod>
+  </url>
+  <url>
+    <loc>https://cmsabelita.github.io/everypeso/terms.html</loc>
+    <lastmod>2026-12-04</lastmod>
+  </url>
+</urlset>
