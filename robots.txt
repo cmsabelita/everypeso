@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://everypeso.everyapp.site/sitemap.xml
