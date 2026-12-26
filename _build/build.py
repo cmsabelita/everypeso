@@ -19,6 +19,8 @@ PUBLISHED = "2026-12-05"
 REVIEWED = "2026-12-05"
 REVIEWED_LABEL = "December 5, 2026"
 APP_URL = "https://apps.apple.com/app/id6755925451"
+# Same store page, counted as the "everypeso-site" campaign in App Store Connect. Clickable links only.
+APP_LINK = "https://apps.apple.com/app/apple-store/id6755925451?pt=128333571&amp;ct=everypeso-site&amp;mt=8"
 APPLE = (
     "M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 "
     "1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 "
@@ -91,7 +93,7 @@ def page(path, title, desc, body, *, og_image, og_type="website", current=None, 
         </a>
         <nav class="site-nav" aria-label="Main">
 {links}
-          <a class="btn-store small" href="{APP_URL}" aria-label="Download EveryPeso on the App Store">
+          <a class="btn-store small" href="{APP_LINK}" aria-label="Download EveryPeso on the App Store">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="{APPLE}" /></svg>
             <strong>Get the app</strong>
           </a>
@@ -137,7 +139,7 @@ def words(fragment):
 
 def store_button():
     return (
-        f'<a class="btn-store" href="{APP_URL}" aria-label="Download EveryPeso on the App Store">'
+        f'<a class="btn-store" href="{APP_LINK}" aria-label="Download EveryPeso on the App Store">'
         f'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="{APPLE}" /></svg>'
         "<span><small>Download on the</small><strong>App Store</strong></span></a>"
     )
