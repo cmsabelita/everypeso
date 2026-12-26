@@ -61,6 +61,7 @@ ARTICLES = [
 
 <h2>5. Give the rest a daily limit</h2>
 <p>What is left after bills and savings is for food, transport and everything else until the next payday. Divide it by the days until then. That number is your daily limit, and it's easier to follow than a monthly total.</p>
+<p>Paid weekly, or prefer to budget by the week? Use the same steps: cover the bills due before your next payday, save first, then divide what's left by 7.</p>
 
 <h2>6. Plan for the 13th month and bonuses</h2>
 <p>Your <a href="/learn/13th-month-pay/">13th month pay</a> arrives by December 24. Decide before it lands how much goes to savings or debt, and how much to Christmas spending.</p>
@@ -72,6 +73,7 @@ ARTICLES = [
             ("Paano i-budget ang sweldo kung kinsenas at katapusan?", "Budget each payday separately. Assign every bill to the payday before it's due, move your savings first, then divide what's left by the days until the next payday to get a daily spending limit."),
             ("What if one payday has more bills than the other?", "Move smaller bills to the lighter payday, or set aside part of the lighter payday for the big bill that falls on the next one."),
             ("Should I budget from gross or net pay?", "From net pay, the amount that reaches your account after mandatory deductions and tax."),
+            ("How do I budget ₱1,000 a week?", "Set aside any bill or savings that has to come out of it first, then divide what's left by 7. If the full ₱1,000 is for daily spending, that is about ₱142 a day."),
         ],
     },
     {
