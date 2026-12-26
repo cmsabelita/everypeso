@@ -771,7 +771,7 @@ TOOLS = [
         "title": "Savings Interest Rates in the Philippines: Banks, Bonds and MP2",
         "h1": "Savings rates in the Philippines",
         "desc": "Compare interest rates in the Philippines: digital banks, traditional banks, time deposits, Treasury bonds and Pag-IBIG MP2, before and after tax.",
-        "summary": "What banks, time deposits, bonds and MP2 pay you in a year, after tax.",
+        "summary": "What you'd earn in a year, after tax.",
         "learn": ["where-to-keep-savings", "pag-ibig-mp2", "emergency-fund"],
         "updated": "2026-12-26",
     },

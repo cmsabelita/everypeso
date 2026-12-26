@@ -386,16 +386,15 @@ def pct(rate):
     return f"{rate:.4f}".rstrip("0").rstrip(".") + "%"
 
 
+RATES_AMOUNT = 100000
+
+
 def rate_row(r):
-    rates = [b[1] for b in r["bands"]]
-    keep = 1 if r.get("tax_free") else 1 - TAX
-    before, after = (
-        pct(min(rates) * k) if len(rates) == 1 else f"{pct(min(rates) * k)} to {pct(max(rates) * k)}" for k in (1, keep)
-    )
-    term = f" · {r['term']}" if "term" in r else ""
+    rate = [b[1] for b in r["bands"] if b[0] <= RATES_AMOUNT][-1]
+    term = f"<small>{e(r['term'])}</small>" if "term" in r else ""
     return f"""            <details name="rates">
-              <summary><span>{e(r["name"])}<small>{before} a year{e(term)}</small></span><strong id="{r["id"]}"></strong></summary>
-              <div><p>{e(r["note"])} After tax: {after}. <a href="{e(r["url"])}" rel="noopener">Source: {e(r.get("source", "official page"))}</a></p></div>
+              <summary><span>{e(r["name"])}{term}</span><span id="{r["id"]}Rate">{pct(rate)}</span><strong id="{r["id"]}"></strong></summary>
+              <div><p>{e(r["note"])} <a href="{e(r["url"])}" rel="noopener">Source: {e(r.get("source", "official page"))}</a></p></div>
             </details>"""
 
 
@@ -404,10 +403,9 @@ rate_tabs = "\n".join(
     for key, tab, *_ in RATE_GROUPS
 )
 rate_panels = "\n".join(f"""          <section role="tabpanel" id="{key}" aria-labelledby="tab-{key}">
-            <h2>{e(name)}<small>1 year, after tax</small></h2>
+            <div class="rates-head"><h2>{e(name)}</h2><span>Rate</span><span>You earn</span></div>
 {chr(10).join(rate_row(r) for r in rows)}
-            <p class="updated">{e(blurb)}</p>
-          </section>""" for key, _, name, blurb, rows in RATE_GROUPS)
+          </section>""" for key, _, name, rows in RATE_GROUPS)
 rate_data = [
     {"id": r["id"], "bands": r["bands"], "marginal": r.get("marginal", False), "max": r.get("max"),
      "keep": 1 if r.get("tax_free") else 1 - TAX}
@@ -415,33 +413,31 @@ rate_data = [
 ]
 CALCS["savings-rates"] = (f"""
         <form class="calc rates-amount" toolname="savings_rates" tooldescription="Estimate one year of after-tax earnings in Philippine pesos for an amount saved in Philippine digital banks, traditional banks, time deposits, Treasury securities and Pag-IBIG MP2." toolautosubmit>
-          <label>Amount to save (₱)<input id="amount" name="amount" inputmode="decimal" value="100000" /></label>
+          <label>Amount (₱)<input id="amount" name="amount" inputmode="decimal" value="{RATES_AMOUNT:,}" /></label>
         </form>
         <div class="rates">
-          <div class="rates-tabs" role="tablist" aria-label="Type of savings" hidden>
+          <div class="rates-tabs" role="tablist" aria-label="Type of savings">
 {rate_tabs}
           </div>
 {rate_panels}
         </div>
         <p class="calc-note" id="check" aria-live="polite"></p>
-        <p class="updated">Tap a row for conditions and the source. Rates checked {CHECKED_LABEL}. They change often, so confirm with the bank before you move money.</p>
+        <p class="updated">Tap a bank for its conditions and source. Rates checked {CHECKED_LABEL}. Confirm with the bank before you move money.</p>
 
-        <h2>How to compare them</h2>
+        <h2>Before you choose</h2>
         <ul>
-          <li><strong>Look at the rate after tax.</strong> Interest from deposits, Treasury bills and bonds has a 20% final tax. MP2 dividends are tax-free.</li>
-          <li><strong>Check when you can withdraw.</strong> A higher rate usually means locking your money. Keep your <a href="/learn/emergency-fund/">emergency fund</a> where you can take it out anytime.</li>
-          <li><strong>Stay within PDIC insurance.</strong> Bank deposits are insured up to ₱1 million per depositor, per bank. Check the current limit at <a href="https://www.pdic.gov.ph/deposit-insurance" rel="noopener">pdic.gov.ph</a>.</li>
-          <li><strong>Read the conditions on big numbers.</strong> "Up to" rates often need monthly spending or apply only to part of your balance.</li>
-        </ul>
-        <p>One-year earnings are simple interest at today's rate, assuming the full amount stays in all year and shorter terms are renewed at the same rate. Banks are listed for comparison, not as a recommendation. We leave out rates we couldn't confirm.</p>""", r"""
+          <li>Time deposits, bonds and MP2 lock your money. Keep your <a href="/learn/emergency-fund/">emergency fund</a> in savings you can withdraw anytime.</li>
+          <li>Bank deposits are insured up to ₱1 million per person, per bank (<a href="https://www.pdic.gov.ph/deposit-insurance" rel="noopener">PDIC</a>). Bonds and MP2 are backed by the government instead.</li>
+          <li>Rates shown are before the 20% tax on interest, and earnings are after it. MP2 is tax-free. Earnings assume the full amount stays in for a year at the same rate.</li>
+        </ul>""", r"""
 <script>
 window.CALC = function (num, out, fmt) {
   var amount = num("amount");
   out("check", amount > 1000000 ? "This is above the ₱1 million PDIC insurance limit per depositor, per bank." : "");
   """ + "var rows = " + json.dumps(rate_data) + r""";
   rows.forEach(function (r) {
-    if (amount < r.bands[0][0]) { out(r.id, "Needs " + fmt.format(r.bands[0][0])); return; }
-    if (r.max && amount > r.max) { out(r.id, "Above " + fmt.format(r.max) + " limit"); return; }
+    if (amount < r.bands[0][0]) { out(r.id + "Rate", r.bands[0][1] + "%"); out(r.id, "Min " + fmt.format(r.bands[0][0])); return; }
+    if (r.max && amount > r.max) { out(r.id + "Rate", r.bands[r.bands.length - 1][1] + "%"); out(r.id, "Max " + fmt.format(r.max)); return; }
     var interest = 0;
     r.bands.forEach(function (b, i) {
       if (amount < b[0]) return;
@@ -449,6 +445,7 @@ window.CALC = function (num, out, fmt) {
       var next = r.bands[i + 1];
       interest += (Math.min(amount, next ? next[0] : amount) - b[0]) * b[1] / 100;
     });
+    out(r.id + "Rate", (amount ? +(interest / amount * 100).toFixed(4) : r.bands[0][1]) + "%");
     out(r.id, fmt.format(interest * r.keep));
   });
 };
@@ -459,7 +456,7 @@ window.CALC = function (num, out, fmt) {
     tabs.forEach(function (t) {
       t.setAttribute("aria-selected", t === tab);
       t.tabIndex = t === tab ? 0 : -1;
-      document.getElementById(t.getAttribute("aria-controls")).hidden = t !== tab;
+      document.getElementById(t.getAttribute("aria-controls")).classList.toggle("off", t !== tab);
     });
   }
   tabs.forEach(function (t, i) {
@@ -472,8 +469,12 @@ window.CALC = function (num, out, fmt) {
       next.focus();
     });
   });
-  list.hidden = false;
   show(tabs[0]);
+  var box = document.getElementById("amount");
+  box.addEventListener("blur", function () {
+    var v = parseFloat(box.value.replace(/,/g, ""));
+    if (v > 0) box.value = v.toLocaleString("en-PH");
+  });
 })();
 </script>""")
 

@@ -841,119 +841,182 @@ tr:last-child td {
 }
 
 .page:has(.rates) {
-  padding-top: 24px;
+  padding-top: 20px;
+}
+
+.page:has(.rates) .crumbs {
+  display: none;
+}
+
+.page:has(.rates) h1 {
+  font-size: 30px;
+}
+
+.page:has(.rates) .lead {
+  font-size: 15px;
+  margin: 0;
 }
 
 .calc.rates-amount {
   display: block;
-  margin: 16px 0;
+  margin: 0;
 }
 
 .rates-amount label {
-  grid-template-columns: auto minmax(0, 220px);
+  grid-template-columns: auto 150px;
   align-items: center;
+  justify-content: end;
   gap: 12px;
 }
 
 .rates-amount input {
-  padding: 8px 14px;
+  padding: 7px 12px;
+  text-align: right;
 }
 
-.rates-tabs:not([hidden]) {
-  display: flex;
-  gap: 6px;
+.rates-tabs {
+  display: none;
 }
 
-.rates-tabs button {
-  flex: 1 1 auto;
-  white-space: nowrap;
-  font: inherit;
-  font-size: 14px;
-  color: var(--text);
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 9px 2px;
-  cursor: pointer;
-}
-
-.rates-tabs button[aria-selected="true"] {
-  background: var(--blue);
-  border-color: var(--blue);
+.rates {
+  columns: 2;
+  column-gap: 48px;
+  margin-top: 8px;
 }
 
 .rates section {
-  padding: 0;
+  break-inside: avoid;
+  padding: 0 0 12px;
 }
 
-.rates h2,
+.rates-head,
 .rates summary {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 68px 96px;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.rates-head {
+  color: var(--muted);
+  font-size: 13px;
+  padding-bottom: 2px;
 }
 
 .rates h2 {
-  font-size: 15px;
+  color: var(--text);
+  font-size: 16px;
   letter-spacing: 0;
-  margin: 14px 0 6px;
+  margin: 0;
+}
+
+.rates-head > span,
+.rates summary > :not(:first-child) {
+  text-align: right;
+}
+
+.rates details {
+  background: none;
+  border: 0;
+  border-top: 1px solid var(--border);
+  border-radius: 0;
+  margin: 0;
+}
+
+.rates summary {
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 20px;
+  padding: 5px 0;
+}
+
+.rates summary::after {
+  content: none;
+}
+
+.rates summary:hover > :first-child,
+.rates details[open] summary > :first-child {
+  color: #7fb3ff;
 }
 
 .rates small {
   color: var(--muted);
   font-size: 13px;
-  font-weight: 400;
-}
-
-.rates h2 small {
-  white-space: nowrap;
-}
-
-.rates details {
-  margin: 0;
-  border-radius: 0;
-}
-
-.rates details + details {
-  border-top: 0;
-}
-
-.rates details:first-of-type {
-  border-radius: 12px 12px 0 0;
-}
-
-.rates details:last-of-type {
-  border-radius: 0 0 12px 12px;
-  margin-bottom: 10px;
-}
-
-.rates summary {
-  font-size: 15px;
-  line-height: 1.25;
-  padding: 5px 40px 5px 14px;
-}
-
-.rates summary::after {
-  right: 14px;
-  top: 7px;
-}
-
-.rates summary small {
-  display: block;
-}
-
-.rates summary strong {
-  color: var(--green);
-  text-align: right;
+  margin-left: 8px;
 }
 
 .rates details > div {
-  padding: 0 14px 12px;
+  padding: 0 0 10px;
 }
 
 .rates details p {
   font-size: 14px;
+}
+
+@media (min-width: 761px) {
+  .page:has(.rates) .wrap {
+    max-width: 1000px;
+  }
+
+  .rates-amount {
+    float: right;
+    margin-top: -56px !important;
+  }
+
+  .rates {
+    clear: both;
+    padding-top: 12px;
+  }
+}
+
+@media (max-width: 760px) {
+  .page:has(.rates) h1 {
+    font-size: 24px;
+  }
+
+  .rates-amount label {
+    grid-template-columns: 1fr 150px;
+    margin-top: 12px;
+  }
+
+  .rates {
+    columns: 1;
+  }
+
+  .rates-tabs {
+    display: flex;
+    justify-content: space-between;
+    margin: 12px 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .rates-tabs button {
+    font: inherit;
+    font-size: 15px;
+    color: var(--muted);
+    background: none;
+    border: 0;
+    border-bottom: 2px solid transparent;
+    padding: 10px 0;
+    white-space: nowrap;
+  }
+
+  .rates-tabs button[aria-selected="true"] {
+    color: var(--text);
+    border-color: var(--blue);
+  }
+
+  .rates section.off {
+    display: none;
+  }
+
+  .rates h2 {
+    visibility: hidden;
+  }
+
+  .rates summary {
+    padding: 12px 0;
+  }
 }
 
 .calc-note {
@@ -966,21 +1029,5 @@ tr:last-child td {
   .calc,
   .calc-results {
     grid-template-columns: 1fr;
-  }
-
-  .rates-tabs button {
-    font-size: 13px;
-  }
-
-  .page:has(.rates) {
-    padding-top: 16px;
-  }
-
-  .page:has(.rates) h1 {
-    font-size: 26px;
-  }
-
-  .page:has(.rates) .crumbs {
-    display: none;
   }
 }
