@@ -68,7 +68,7 @@
     {
       "@type": "ListItem",
       "position": 3,
-      "name": "Savings interest rates in the Philippines",
+      "name": "Savings rates in the Philippines",
       "item": "https://everypeso.everyapp.site/tools/savings-rates/"
     }
   ]
@@ -99,60 +99,110 @@
     <main class="page">
       <div class="wrap">
         <nav class="crumbs" aria-label="Breadcrumb"><a href="/tools/">Calculators</a></nav>
-        <h1>Savings interest rates in the Philippines</h1>
-        <p class="lead">Digital banks, traditional banks, time deposits, bonds and MP2 compared, before and after tax.</p>
+        <h1>Savings rates in the Philippines</h1>
+        <p class="lead">What banks, time deposits, bonds and MP2 pay you in a year, after tax.</p>
 
-        <p class="byline">Rates checked December 26, 2026. They change often, so confirm with the bank before you move money.</p>
-        <form class="calc" toolname="savings_rates" tooldescription="Estimate one year of after-tax earnings in Philippine pesos for an amount saved in Philippine digital banks, traditional banks, time deposits, Treasury securities and Pag-IBIG MP2." toolautosubmit>
+        <form class="calc rates-amount" toolname="savings_rates" tooldescription="Estimate one year of after-tax earnings in Philippine pesos for an amount saved in Philippine digital banks, traditional banks, time deposits, Treasury securities and Pag-IBIG MP2." toolautosubmit>
           <label>Amount to save (₱)<input id="amount" name="amount" inputmode="decimal" value="100000" /></label>
         </form>
+        <div class="rates">
+          <div class="rates-tabs" role="tablist" aria-label="Type of savings" hidden>
+            <button type="button" role="tab" id="tab-digital" aria-controls="digital">Digital</button>
+            <button type="button" role="tab" id="tab-traditional" aria-controls="traditional">Traditional</button>
+            <button type="button" role="tab" id="tab-time-deposits" aria-controls="time-deposits">Time deposit</button>
+            <button type="button" role="tab" id="tab-government" aria-controls="government">Bonds, MP2</button>
+          </div>
+          <section role="tabpanel" id="digital" aria-labelledby="tab-digital">
+            <h2>Digital bank savings<small>1 year, after tax</small></h2>
+            <details name="rates">
+              <summary><span>UNO Bank #UNOready<small>1% to 3.5% a year</small></span><strong id="uno"></strong></summary>
+              <div><p>3.5% on balances from ₱5,000 to below ₱5 million. 3% below that, 1% from ₱5 million. After tax: 0.8% to 2.8%. <a href="https://www.uno.bank/savings-account/" rel="noopener">Source: official page</a></p></div>
+            </details>
+            <details name="rates">
+              <summary><span>MariBank savings<small>3.25% to 3.75% a year</small></span><strong id="maribank"></strong></summary>
+              <div><p>3.25% on the first ₱1 million, 3.75% on the part above it. After tax: 2.6% to 3%. <a href="https://www.maribank.ph/fees-rates" rel="noopener">Source: official page</a></p></div>
+            </details>
+            <details name="rates">
+              <summary><span>Tonik Solo Stash<small>3.25% a year</small></span><strong id="tonik"></strong></summary>
+              <div><p>The main Tonik Account earns only 0.1%, so move savings into a Stash. After tax: 2.6%. <a href="https://tonikbank.com/deposit-interest-rates" rel="noopener">Source: official page</a></p></div>
+            </details>
+            <details name="rates">
+              <summary><span>Maya Savings<small>3% a year</small></span><strong id="maya"></strong></summary>
+              <div><p>Base rate. The advertised &quot;up to 15%&quot; needs monthly spending or other conditions. After tax: 2.4%. <a href="https://www.mayabank.ph/highinterestsavings/" rel="noopener">Source: official page</a></p></div>
+            </details>
+            <details name="rates">
+              <summary><span>GoTyme GoalSave<small>3% a year</small></span><strong id="gotyme"></strong></summary>
+              <div><p>Up to 5 GoalSaves, with no missions or minimum balance. After tax: 2.4%. <a href="https://www.gotyme.com.ph/save-and-invest" rel="noopener">Source: official page</a></p></div>
+            </details>
+            <details name="rates">
+              <summary><span>CIMB UpSave and GSave<small>2.3% a year</small></span><strong id="cimb"></strong></summary>
+              <div><p>Base rate. Promos can add to it. After tax: 1.84%. <a href="https://www.cimbbank.com.ph/en/promotions/promotions/earn-more-promo.html" rel="noopener">Source: official page</a></p></div>
+            </details>
+            <p class="updated">Withdraw anytime. These are the regular rates, without promos or missions.</p>
+          </section>
+          <section role="tabpanel" id="traditional" aria-labelledby="tab-traditional">
+            <h2>Traditional bank savings<small>1 year, after tax</small></h2>
+            <details name="rates">
+              <summary><span>BDO Passbook Savings<small>0.0625% a year</small></span><strong id="bdo"></strong></summary>
+              <div><p>Needs ₱10,000 to earn interest. After tax: 0.05%. <a href="https://www.bdo.com.ph/personal/accounts/savings/peso-savings/passbook-savings" rel="noopener">Source: official page</a></p></div>
+            </details>
+            <details name="rates">
+              <summary><span>BPI Regular Savings<small>0.0625% a year</small></span><strong id="bpi"></strong></summary>
+              <div><p>Needs ₱5,000 to earn interest. After tax: 0.05%. <a href="https://www.bpi.com.ph/personal/bank/savings-accounts/regular-savings" rel="noopener">Source: official page</a></p></div>
+            </details>
+            <details name="rates">
+              <summary><span>Metrobank eSavings<small>0.0625% a year</small></span><strong id="metrobank"></strong></summary>
+              <div><p>Needs ₱10,000 to earn interest. No maintaining balance. After tax: 0.05%. <a href="https://www.metrobank.com.ph/articles/deposit-rates-and-fees" rel="noopener">Source: official page</a></p></div>
+            </details>
+            <details name="rates">
+              <summary><span>Landbank savings with ATM<small>0.05% a year</small></span><strong id="landbank"></strong></summary>
+              <div><p>Needs ₱2,000 to earn interest. Rate sheet as of August 1, 2026. After tax: 0.04%. <a href="https://www.landbank.com/storage/uploads/files/library/dai-a4-poster-fa080426/dai-a4-poster-fa080426-2026-08-04-45aadac2.pdf" rel="noopener">Source: official page</a></p></div>
+            </details>
+            <p class="updated">Withdraw anytime, with branches and more ATMs. Falling below the required balance can mean a fee.</p>
+          </section>
+          <section role="tabpanel" id="time-deposits" aria-labelledby="tab-time-deposits">
+            <h2>Time deposits<small>1 year, after tax</small></h2>
+            <details name="rates">
+              <summary><span>Maya Time Deposit Plus<small>5.75% a year · 12 months</small></span><strong id="mayaTd"></strong></summary>
+              <div><p>Only after you reach the target amount you set. Until then it earns 3.5%. 3 months: 5.5%, 6 months: 6%. Up to ₱1 million in each of 5 accounts. After tax: 4.6%. <a href="https://www.mayabank.ph/time-deposit-plus/" rel="noopener">Source: official page</a></p></div>
+            </details>
+            <details name="rates">
+              <summary><span>Metrobank Online Time Deposit<small>4.25% to 5% a year · 6 to 12 months</small></span><strong id="metrobankTd"></strong></summary>
+              <div><p>For 180 to 364 days. Minimum ₱10,000. The rate depends on the amount. Rates effective May 15, 2026. After tax: 3.4% to 4%. <a href="https://www.metrobank.com.ph/articles/online-time-deposit-up-to-5-percent-per-annum" rel="noopener">Source: official page</a></p></div>
+            </details>
+            <details name="rates">
+              <summary><span>Tonik Time Deposit<small>3.5% a year · 12 months</small></span><strong id="tonikTd"></strong></summary>
+              <div><p>₱5,000 to ₱100,000 in each of 5 deposits. Adds 1% at payout if you keep a ₱10,000 average daily balance in your Tonik savings every month. 6 months: 4%. After tax: 2.8%. <a href="https://tonikbank.com/deposit-interest-rates" rel="noopener">Source: official page</a></p></div>
+            </details>
+            <details name="rates">
+              <summary><span>Landbank GreenGrowth<small>2% to 4% a year · 1 year</small></span><strong id="landbankTd"></strong></summary>
+              <div><p>Minimum ₱50,000. The rate depends on the amount. Rate sheet as of August 1, 2026. After tax: 1.6% to 3.2%. <a href="https://www.landbank.com/storage/uploads/files/library/dai-a4-poster-fa080426/dai-a4-poster-fa080426-2026-08-04-45aadac2.pdf" rel="noopener">Source: official page</a></p></div>
+            </details>
+            <details name="rates">
+              <summary><span>BDO Peso Time Deposit<small>0.125% to 0.25% a year · 360 days</small></span><strong id="bdoTd"></strong></summary>
+              <div><p>Minimum ₱1,000. Shown for amounts below ₱1 million; ask BDO about larger placements. After tax: 0.1% to 0.2%. <a href="https://www.bdo.com.ph/personal/accounts/time-deposit/peso-time-deposit" rel="noopener">Source: official page</a></p></div>
+            </details>
+            <p class="updated">Your money is locked for the term. Withdrawing early means a fee or lower interest.</p>
+          </section>
+          <section role="tabpanel" id="government" aria-labelledby="tab-government">
+            <h2>Bonds and Pag-IBIG MP2<small>1 year, after tax</small></h2>
+            <details name="rates">
+              <summary><span>Pag-IBIG MP2<small>7.12% a year · 5 years</small></span><strong id="mp2"></strong></summary>
+              <div><p>Dividend declared for 2025. It changes every year and isn&#x27;t guaranteed. 5-year term, minimum ₱500, tax-free. After tax: 7.12%. <a href="https://www.gmanetwork.com/news/topstories/nation/978147/pag-ibig-announces-record-64-34b-dividend-for-2025-regular-savings-earn-6-62-m-2-yields-7-12/story" rel="noopener">Source: GMA News</a></p></div>
+            </details>
+            <details name="rates">
+              <summary><span>Retail Treasury Bond (RTB 32)<small>6.875% a year · offer closed</small></span><strong id="rtb"></strong></summary>
+              <div><p>The offer closed in October 2026, so this is a guide for the next one. 2.5-year term, minimum ₱5,000. After tax: 5.5%. <a href="https://context.ph/2026/09/29/treasury-sets-6-875-coupon-for-new-retail-bonds/" rel="noopener">Source: Context.ph</a></p></div>
+            </details>
+            <details name="rates">
+              <summary><span>Treasury bill<small>6.861% a year · 364 days</small></span><strong id="tbill"></strong></summary>
+              <div><p>Average rate at the December 14, 2026 auction. Each auction sets a new rate. Ask your bank about its minimum and fees. After tax: 5.4888%. <a href="https://bworldonline.com/banking-finance/2026/12/14/800917/t-bill-yields-drop-as-market-sees-small-bsp-hike/" rel="noopener">Source: BusinessWorld</a></p></div>
+            </details>
+            <p class="updated">Not bank deposits, so not PDIC-insured. They are backed by the government.</p>
+          </section>
+        </div>
         <p class="calc-note" id="check" aria-live="polite"></p>
-        <h2 id="digital">Digital and app-based banks: savings accounts</h2>
-        <p class="section-lead">Withdraw anytime. These are the regular rates, without promos or missions.</p>
-        <div class="table-wrap"><table class="rates">
-          <thead><tr><th>Where</th><th>You earn in 1 year</th><th>Rate per year</th><th>After tax</th></tr></thead>
-          <tbody>
-            <tr><td><strong>UNO Digital Bank #UNOready</strong><br />3.5% on balances from ₱5,000 to below ₱5 million. 3% below that, 1% from ₱5 million. <a href="https://www.uno.bank/savings-account/" rel="noopener">Source: official page</a></td><td id="uno"></td><td>1% to 3.5%</td><td>0.8% to 2.8%</td></tr>
-            <tr><td><strong>MariBank savings</strong><br />3.25% on the first ₱1 million, 3.75% on the part above it. <a href="https://www.maribank.ph/fees-rates" rel="noopener">Source: official page</a></td><td id="maribank"></td><td>3.25% to 3.75%</td><td>2.6% to 3%</td></tr>
-            <tr><td><strong>Tonik Solo Stash</strong><br />The main Tonik Account earns only 0.1%, so move savings into a Stash. <a href="https://tonikbank.com/deposit-interest-rates" rel="noopener">Source: official page</a></td><td id="tonik"></td><td>3.25%</td><td>2.6%</td></tr>
-            <tr><td><strong>Maya Savings</strong><br />Base rate. The advertised &quot;up to 15%&quot; needs monthly spending or other conditions. <a href="https://www.mayabank.ph/highinterestsavings/" rel="noopener">Source: official page</a></td><td id="maya"></td><td>3%</td><td>2.4%</td></tr>
-            <tr><td><strong>GoTyme GoalSave</strong><br />Up to 5 GoalSaves, with no missions or minimum balance. <a href="https://www.gotyme.com.ph/save-and-invest" rel="noopener">Source: official page</a></td><td id="gotyme"></td><td>3%</td><td>2.4%</td></tr>
-            <tr><td><strong>CIMB UpSave and GSave</strong><br />Base rate. Promos can add to it. <a href="https://www.cimbbank.com.ph/en/promotions/promotions/earn-more-promo.html" rel="noopener">Source: official page</a></td><td id="cimb"></td><td>2.3%</td><td>1.84%</td></tr>
-          </tbody>
-        </table></div>
-        <h2 id="traditional">Traditional banks: savings accounts</h2>
-        <p class="section-lead">Withdraw anytime, with branches and more ATMs. Falling below the required balance can mean a fee.</p>
-        <div class="table-wrap"><table class="rates">
-          <thead><tr><th>Where</th><th>You earn in 1 year</th><th>Rate per year</th><th>After tax</th></tr></thead>
-          <tbody>
-            <tr><td><strong>BDO Passbook Savings</strong><br />Needs ₱10,000 to earn interest. <a href="https://www.bdo.com.ph/personal/accounts/savings/peso-savings/passbook-savings" rel="noopener">Source: official page</a></td><td id="bdo"></td><td>0.0625%</td><td>0.05%</td></tr>
-            <tr><td><strong>BPI Regular Savings</strong><br />Needs ₱5,000 to earn interest. <a href="https://www.bpi.com.ph/personal/bank/savings-accounts/regular-savings" rel="noopener">Source: official page</a></td><td id="bpi"></td><td>0.0625%</td><td>0.05%</td></tr>
-            <tr><td><strong>Metrobank eSavings</strong><br />Needs ₱10,000 to earn interest. No maintaining balance. <a href="https://www.metrobank.com.ph/articles/deposit-rates-and-fees" rel="noopener">Source: official page</a></td><td id="metrobank"></td><td>0.0625%</td><td>0.05%</td></tr>
-            <tr><td><strong>Landbank savings with ATM</strong><br />Needs ₱2,000 to earn interest. Rate sheet as of August 1, 2026. <a href="https://www.landbank.com/storage/uploads/files/library/dai-a4-poster-fa080426/dai-a4-poster-fa080426-2026-08-04-45aadac2.pdf" rel="noopener">Source: official page</a></td><td id="landbank"></td><td>0.05%</td><td>0.04%</td></tr>
-          </tbody>
-        </table></div>
-        <h2 id="time-deposits">Time deposits</h2>
-        <p class="section-lead">Your money is locked for the term. Withdrawing early means a fee or lower interest.</p>
-        <div class="table-wrap"><table class="rates">
-          <thead><tr><th>Where</th><th>You earn in 1 year</th><th>Rate per year</th><th>After tax</th></tr></thead>
-          <tbody>
-            <tr><td><strong>Maya Time Deposit Plus, 12 months</strong><br />Only after you reach the target amount you set. Until then it earns 3.5%. 3 months: 5.5%, 6 months: 6%. Up to ₱1 million in each of 5 accounts. <a href="https://www.mayabank.ph/time-deposit-plus/" rel="noopener">Source: official page</a></td><td id="mayaTd"></td><td>5.75%</td><td>4.6%</td></tr>
-            <tr><td><strong>Metrobank Online Time Deposit, 180 to 364 days</strong><br />Minimum ₱10,000. The rate depends on the amount. Rates effective May 15, 2026. <a href="https://www.metrobank.com.ph/articles/online-time-deposit-up-to-5-percent-per-annum" rel="noopener">Source: official page</a></td><td id="metrobankTd"></td><td>4.25% to 5%</td><td>3.4% to 4%</td></tr>
-            <tr><td><strong>Tonik Time Deposit, 12 months</strong><br />₱5,000 to ₱100,000 in each of 5 deposits. Adds 1% at payout if you keep a ₱10,000 average daily balance in your Tonik savings every month. 6 months: 4%. <a href="https://tonikbank.com/deposit-interest-rates" rel="noopener">Source: official page</a></td><td id="tonikTd"></td><td>3.5%</td><td>2.8%</td></tr>
-            <tr><td><strong>Landbank GreenGrowth Deposit, 1 year</strong><br />Minimum ₱50,000. The rate depends on the amount. Rate sheet as of August 1, 2026. <a href="https://www.landbank.com/storage/uploads/files/library/dai-a4-poster-fa080426/dai-a4-poster-fa080426-2026-08-04-45aadac2.pdf" rel="noopener">Source: official page</a></td><td id="landbankTd"></td><td>2% to 4%</td><td>1.6% to 3.2%</td></tr>
-            <tr><td><strong>BDO Peso Time Deposit, 360 days</strong><br />Minimum ₱1,000. Shown for amounts below ₱1 million; ask BDO about larger placements. <a href="https://www.bdo.com.ph/personal/accounts/time-deposit/peso-time-deposit" rel="noopener">Source: official page</a></td><td id="bdoTd"></td><td>0.125% to 0.25%</td><td>0.1% to 0.2%</td></tr>
-          </tbody>
-        </table></div>
-        <h2 id="government">Government bonds and Pag-IBIG MP2</h2>
-        <p class="section-lead">Not bank deposits, so not PDIC-insured. They are backed by the government.</p>
-        <div class="table-wrap"><table class="rates">
-          <thead><tr><th>Where</th><th>You earn in 1 year</th><th>Rate per year</th><th>After tax</th></tr></thead>
-          <tbody>
-            <tr><td><strong>Pag-IBIG MP2</strong><br />Dividend declared for 2025. It changes every year and isn&#x27;t guaranteed. 5-year term, minimum ₱500, tax-free. <a href="https://www.gmanetwork.com/news/topstories/nation/978147/pag-ibig-announces-record-64-34b-dividend-for-2025-regular-savings-earn-6-62-m-2-yields-7-12/story" rel="noopener">Source: GMA News</a></td><td id="mp2"></td><td>7.12%</td><td>7.12%</td></tr>
-            <tr><td><strong>Retail Treasury Bond (RTB 32)</strong><br />The offer closed in October 2026, so this is a guide for the next one. 2.5-year term, minimum ₱5,000. <a href="https://context.ph/2026/09/29/treasury-sets-6-875-coupon-for-new-retail-bonds/" rel="noopener">Source: Context.ph</a></td><td id="rtb"></td><td>6.875%</td><td>5.5%</td></tr>
-            <tr><td><strong>Treasury bill, 364 days</strong><br />Average rate at the December 14, 2026 auction. Each auction sets a new rate. Ask your bank about its minimum and fees. <a href="https://bworldonline.com/banking-finance/2026/12/14/800917/t-bill-yields-drop-as-market-sees-small-bsp-hike/" rel="noopener">Source: BusinessWorld</a></td><td id="tbill"></td><td>6.861%</td><td>5.4888%</td></tr>
-          </tbody>
-        </table></div>
+        <p class="updated">Tap a row for conditions and the source. Rates checked December 26, 2026. They change often, so confirm with the bank before you move money.</p>
 
         <h2>How to compare them</h2>
         <ul>
@@ -195,6 +245,29 @@ window.CALC = function (num, out, fmt) {
     out(r.id, fmt.format(interest * r.keep));
   });
 };
+(function () {
+  var list = document.querySelector(".rates-tabs");
+  var tabs = Array.from(list.querySelectorAll("[role=tab]"));
+  function show(tab) {
+    tabs.forEach(function (t) {
+      t.setAttribute("aria-selected", t === tab);
+      t.tabIndex = t === tab ? 0 : -1;
+      document.getElementById(t.getAttribute("aria-controls")).hidden = t !== tab;
+    });
+  }
+  tabs.forEach(function (t, i) {
+    t.addEventListener("click", function () { show(t); });
+    t.addEventListener("keydown", function (ev) {
+      var step = { ArrowRight: 1, ArrowLeft: -1 }[ev.key];
+      if (!step) return;
+      var next = tabs[(i + step + tabs.length) % tabs.length];
+      show(next);
+      next.focus();
+    });
+  });
+  list.hidden = false;
+  show(tabs[0]);
+})();
 </script>
 
 <script>

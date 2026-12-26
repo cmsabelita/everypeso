@@ -840,16 +840,120 @@ tr:last-child td {
   font-size: 22px;
 }
 
-.rates {
-  min-width: 640px;
+.page:has(.rates) {
+  padding-top: 24px;
 }
 
-.rates td:not(:first-child) {
+.calc.rates-amount {
+  display: block;
+  margin: 16px 0;
+}
+
+.rates-amount label {
+  grid-template-columns: auto minmax(0, 220px);
+  align-items: center;
+  gap: 12px;
+}
+
+.rates-amount input {
+  padding: 8px 14px;
+}
+
+.rates-tabs:not([hidden]) {
+  display: flex;
+  gap: 6px;
+}
+
+.rates-tabs button {
+  flex: 1 1 auto;
+  white-space: nowrap;
+  font: inherit;
+  font-size: 14px;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 9px 2px;
+  cursor: pointer;
+}
+
+.rates-tabs button[aria-selected="true"] {
+  background: var(--blue);
+  border-color: var(--blue);
+}
+
+.rates section {
+  padding: 0;
+}
+
+.rates h2,
+.rates summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.rates h2 {
+  font-size: 15px;
+  letter-spacing: 0;
+  margin: 14px 0 6px;
+}
+
+.rates small {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 400;
+}
+
+.rates h2 small {
   white-space: nowrap;
 }
 
-.rates th:nth-child(2) {
-  min-width: 110px;
+.rates details {
+  margin: 0;
+  border-radius: 0;
+}
+
+.rates details + details {
+  border-top: 0;
+}
+
+.rates details:first-of-type {
+  border-radius: 12px 12px 0 0;
+}
+
+.rates details:last-of-type {
+  border-radius: 0 0 12px 12px;
+  margin-bottom: 10px;
+}
+
+.rates summary {
+  font-size: 15px;
+  line-height: 1.25;
+  padding: 5px 40px 5px 14px;
+}
+
+.rates summary::after {
+  right: 14px;
+  top: 7px;
+}
+
+.rates summary small {
+  display: block;
+}
+
+.rates summary strong {
+  color: var(--green);
+  text-align: right;
+}
+
+.rates details > div {
+  padding: 0 14px 12px;
+}
+
+.rates details p {
+  font-size: 14px;
 }
 
 .calc-note {
@@ -864,11 +968,19 @@ tr:last-child td {
     grid-template-columns: 1fr;
   }
 
-  .rates th:first-child {
-    min-width: 200px;
+  .rates-tabs button {
+    font-size: 13px;
   }
 
-  .rates {
-    min-width: 0;
+  .page:has(.rates) {
+    padding-top: 16px;
+  }
+
+  .page:has(.rates) h1 {
+    font-size: 26px;
+  }
+
+  .page:has(.rates) .crumbs {
+    display: none;
   }
 }

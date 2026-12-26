@@ -392,33 +392,39 @@ def rate_row(r):
     before, after = (
         pct(min(rates) * k) if len(rates) == 1 else f"{pct(min(rates) * k)} to {pct(max(rates) * k)}" for k in (1, keep)
     )
-    return (
-        f'            <tr><td><strong>{e(r["name"])}</strong><br />{e(r["note"])} '
-        f'<a href="{e(r["url"])}" rel="noopener">Source: {e(r.get("source", "official page"))}</a></td>'
-        f'<td id="{r["id"]}"></td><td>{before}</td><td>{after}</td></tr>'
-    )
+    term = f" · {r['term']}" if "term" in r else ""
+    return f"""            <details name="rates">
+              <summary><span>{e(r["name"])}<small>{before} a year{e(term)}</small></span><strong id="{r["id"]}"></strong></summary>
+              <div><p>{e(r["note"])} After tax: {after}. <a href="{e(r["url"])}" rel="noopener">Source: {e(r.get("source", "official page"))}</a></p></div>
+            </details>"""
 
 
-rate_tables = "\n".join(f"""        <h2 id="{key}">{e(name)}</h2>
-        <p class="section-lead">{e(blurb)}</p>
-        <div class="table-wrap"><table class="rates">
-          <thead><tr><th>Where</th><th>You earn in 1 year</th><th>Rate per year</th><th>After tax</th></tr></thead>
-          <tbody>
+rate_tabs = "\n".join(
+    f'            <button type="button" role="tab" id="tab-{key}" aria-controls="{key}">{e(tab)}</button>'
+    for key, tab, *_ in RATE_GROUPS
+)
+rate_panels = "\n".join(f"""          <section role="tabpanel" id="{key}" aria-labelledby="tab-{key}">
+            <h2>{e(name)}<small>1 year, after tax</small></h2>
 {chr(10).join(rate_row(r) for r in rows)}
-          </tbody>
-        </table></div>""" for key, name, blurb, rows in RATE_GROUPS)
+            <p class="updated">{e(blurb)}</p>
+          </section>""" for key, _, name, blurb, rows in RATE_GROUPS)
 rate_data = [
     {"id": r["id"], "bands": r["bands"], "marginal": r.get("marginal", False), "max": r.get("max"),
      "keep": 1 if r.get("tax_free") else 1 - TAX}
     for *_, rows in RATE_GROUPS for r in rows
 ]
 CALCS["savings-rates"] = (f"""
-        <p class="byline">Rates checked {CHECKED_LABEL}. They change often, so confirm with the bank before you move money.</p>
-        <form class="calc" toolname="savings_rates" tooldescription="Estimate one year of after-tax earnings in Philippine pesos for an amount saved in Philippine digital banks, traditional banks, time deposits, Treasury securities and Pag-IBIG MP2." toolautosubmit>
+        <form class="calc rates-amount" toolname="savings_rates" tooldescription="Estimate one year of after-tax earnings in Philippine pesos for an amount saved in Philippine digital banks, traditional banks, time deposits, Treasury securities and Pag-IBIG MP2." toolautosubmit>
           <label>Amount to save (₱)<input id="amount" name="amount" inputmode="decimal" value="100000" /></label>
         </form>
+        <div class="rates">
+          <div class="rates-tabs" role="tablist" aria-label="Type of savings" hidden>
+{rate_tabs}
+          </div>
+{rate_panels}
+        </div>
         <p class="calc-note" id="check" aria-live="polite"></p>
-{rate_tables}
+        <p class="updated">Tap a row for conditions and the source. Rates checked {CHECKED_LABEL}. They change often, so confirm with the bank before you move money.</p>
 
         <h2>How to compare them</h2>
         <ul>
@@ -446,6 +452,29 @@ window.CALC = function (num, out, fmt) {
     out(r.id, fmt.format(interest * r.keep));
   });
 };
+(function () {
+  var list = document.querySelector(".rates-tabs");
+  var tabs = Array.from(list.querySelectorAll("[role=tab]"));
+  function show(tab) {
+    tabs.forEach(function (t) {
+      t.setAttribute("aria-selected", t === tab);
+      t.tabIndex = t === tab ? 0 : -1;
+      document.getElementById(t.getAttribute("aria-controls")).hidden = t !== tab;
+    });
+  }
+  tabs.forEach(function (t, i) {
+    t.addEventListener("click", function () { show(t); });
+    t.addEventListener("keydown", function (ev) {
+      var step = { ArrowRight: 1, ArrowLeft: -1 }[ev.key];
+      if (!step) return;
+      var next = tabs[(i + step + tabs.length) % tabs.length];
+      show(next);
+      next.focus();
+    });
+  });
+  list.hidden = false;
+  show(tabs[0]);
+})();
 </script>""")
 
 for t in TOOLS:

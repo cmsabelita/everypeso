@@ -43,7 +43,7 @@
 - [Emergency Fund Calculator (Philippines)](https://everypeso.everyapp.site/tools/emergency-fund-calculator/): How much you need for 3 to 6 months of expenses, and how long it takes to get there.
 - [Net Worth Calculator (Philippines)](https://everypeso.everyapp.site/tools/net-worth-calculator/): Add what you own, subtract what you owe, and see your net worth in pesos.
 - [50/30/20 Budget Calculator (Philippines)](https://everypeso.everyapp.site/tools/budget-calculator/): Split your take-home pay into needs, wants and savings, per month and per payday.
-- [Savings Interest Rates in the Philippines: Banks, Bonds and MP2](https://everypeso.everyapp.site/tools/savings-rates/): Digital banks, traditional banks, time deposits, bonds and MP2 compared, before and after tax.
+- [Savings Interest Rates in the Philippines: Banks, Bonds and MP2](https://everypeso.everyapp.site/tools/savings-rates/): What banks, time deposits, bonds and MP2 pay you in a year, after tax.
 
 ## Optional
 
