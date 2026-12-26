@@ -25,6 +25,7 @@ ARTICLES = [
     # ---------------- Budgeting ----------------
     {
         "slug": "budget-15th-30th-payday",
+        "updated": "2026-12-26",
         "topic": "budgeting",
         "old": "budget-kinsenas-katapusan.html",
         "title": "How to Budget a 15th and 30th Payday (Kinsenas at Katapusan)",
@@ -337,16 +338,17 @@ ARTICLES = [
     },
     {
         "slug": "where-to-keep-savings",
+        "updated": "2026-12-26",
         "topic": "saving",
         "title": "Where to Keep Your Savings: Digital Banks vs Traditional Banks",
         "h1": "Where to keep your savings",
         "desc": "Digital banks vs traditional banks in the Philippines: interest, safety, PDIC insurance, access and fees, and where to keep your emergency fund and goals.",
         "summary": "Digital banks, traditional banks and time deposits compared: interest, safety and access.",
         "sources": ["bsp", "pdic"],
-        "tools": ["emergency-fund-calculator"],
+        "tools": ["savings-rates", "emergency-fund-calculator"],
         "cta": "Add every bank and digital bank account to EveryPeso and see all your savings, and the interest they earn, in one place.",
         "body": """
-<p>Savings should be safe, quick to withdraw when you need them and earning some interest. The main options compare like this.</p>
+<p>Savings should be safe, quick to withdraw when you need them and earning some interest. The main options compare like this. For actual rates, see our <a href="/tools/savings-rates/">savings rates comparison</a>.</p>
 
 <h2>Traditional banks</h2>
 <ul>
@@ -763,5 +765,14 @@ TOOLS = [
         "desc": "Free 50/30/20 budget calculator in pesos: split your take-home pay into needs, wants and savings, per month and per payday.",
         "summary": "Split your take-home pay into needs, wants and savings, per month and per payday.",
         "learn": ["50-30-20-budget-rule", "budget-15th-30th-payday", "where-does-my-salary-go"],
+    },
+    {
+        "slug": "savings-rates",
+        "title": "Savings Interest Rates in the Philippines: Banks, Bonds and MP2",
+        "h1": "Savings interest rates in the Philippines",
+        "desc": "Compare interest rates in the Philippines: digital banks, traditional banks, time deposits, Treasury bonds and Pag-IBIG MP2, before and after tax.",
+        "summary": "Digital banks, traditional banks, time deposits, bonds and MP2 compared, before and after tax.",
+        "learn": ["where-to-keep-savings", "pag-ibig-mp2", "emergency-fund"],
+        "updated": "2026-12-26",
     },
 ]

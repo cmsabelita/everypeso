@@ -840,6 +840,18 @@ tr:last-child td {
   font-size: 22px;
 }
 
+.rates {
+  min-width: 640px;
+}
+
+.rates td:not(:first-child) {
+  white-space: nowrap;
+}
+
+.rates th:nth-child(2) {
+  min-width: 110px;
+}
+
 .calc-note {
   color: var(--red);
   min-height: 1.6em;
@@ -850,5 +862,13 @@ tr:last-child td {
   .calc,
   .calc-results {
     grid-template-columns: 1fr;
+  }
+
+  .rates th:first-child {
+    min-width: 200px;
+  }
+
+  .rates {
+    min-width: 0;
   }
 }

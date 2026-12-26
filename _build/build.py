@@ -11,6 +11,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(__file__))
 from articles import ARTICLES, SOURCES, TOOLS, TOPICS  # noqa: E402
+from rates import CHECKED_LABEL, RATE_GROUPS, TAX  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BASE = "https://everypeso.everyapp.site"
@@ -380,6 +381,73 @@ window.CALC = function (num, out, fmt) {
 </script>"""),
 }
 
+
+def pct(rate):
+    return f"{rate:.4f}".rstrip("0").rstrip(".") + "%"
+
+
+def rate_row(r):
+    rates = [b[1] for b in r["bands"]]
+    keep = 1 if r.get("tax_free") else 1 - TAX
+    before, after = (
+        pct(min(rates) * k) if len(rates) == 1 else f"{pct(min(rates) * k)} to {pct(max(rates) * k)}" for k in (1, keep)
+    )
+    return (
+        f'            <tr><td><strong>{e(r["name"])}</strong><br />{e(r["note"])} '
+        f'<a href="{e(r["url"])}" rel="noopener">Source: {e(r.get("source", "official page"))}</a></td>'
+        f'<td id="{r["id"]}"></td><td>{before}</td><td>{after}</td></tr>'
+    )
+
+
+rate_tables = "\n".join(f"""        <h2 id="{key}">{e(name)}</h2>
+        <p class="section-lead">{e(blurb)}</p>
+        <div class="table-wrap"><table class="rates">
+          <thead><tr><th>Where</th><th>You earn in 1 year</th><th>Rate per year</th><th>After tax</th></tr></thead>
+          <tbody>
+{chr(10).join(rate_row(r) for r in rows)}
+          </tbody>
+        </table></div>""" for key, name, blurb, rows in RATE_GROUPS)
+rate_data = [
+    {"id": r["id"], "bands": r["bands"], "marginal": r.get("marginal", False), "max": r.get("max"),
+     "keep": 1 if r.get("tax_free") else 1 - TAX}
+    for *_, rows in RATE_GROUPS for r in rows
+]
+CALCS["savings-rates"] = (f"""
+        <p class="byline">Rates checked {CHECKED_LABEL}. They change often, so confirm with the bank before you move money.</p>
+        <form class="calc" toolname="savings_rates" tooldescription="Estimate one year of after-tax earnings in Philippine pesos for an amount saved in Philippine digital banks, traditional banks, time deposits, Treasury securities and Pag-IBIG MP2." toolautosubmit>
+          <label>Amount to save (₱)<input id="amount" name="amount" inputmode="decimal" value="100000" /></label>
+        </form>
+        <p class="calc-note" id="check" aria-live="polite"></p>
+{rate_tables}
+
+        <h2>How to compare them</h2>
+        <ul>
+          <li><strong>Look at the rate after tax.</strong> Interest from deposits, Treasury bills and bonds has a 20% final tax. MP2 dividends are tax-free.</li>
+          <li><strong>Check when you can withdraw.</strong> A higher rate usually means locking your money. Keep your <a href="/learn/emergency-fund/">emergency fund</a> where you can take it out anytime.</li>
+          <li><strong>Stay within PDIC insurance.</strong> Bank deposits are insured up to ₱1 million per depositor, per bank. Check the current limit at <a href="https://www.pdic.gov.ph/deposit-insurance" rel="noopener">pdic.gov.ph</a>.</li>
+          <li><strong>Read the conditions on big numbers.</strong> "Up to" rates often need monthly spending or apply only to part of your balance.</li>
+        </ul>
+        <p>One-year earnings are simple interest at today's rate, assuming the full amount stays in all year and shorter terms are renewed at the same rate. Banks are listed for comparison, not as a recommendation. We leave out rates we couldn't confirm.</p>""", r"""
+<script>
+window.CALC = function (num, out, fmt) {
+  var amount = num("amount");
+  out("check", amount > 1000000 ? "This is above the ₱1 million PDIC insurance limit per depositor, per bank." : "");
+  """ + "var rows = " + json.dumps(rate_data) + r""";
+  rows.forEach(function (r) {
+    if (amount < r.bands[0][0]) { out(r.id, "Needs " + fmt.format(r.bands[0][0])); return; }
+    if (r.max && amount > r.max) { out(r.id, "Above " + fmt.format(r.max) + " limit"); return; }
+    var interest = 0;
+    r.bands.forEach(function (b, i) {
+      if (amount < b[0]) return;
+      if (!r.marginal) { interest = amount * b[1] / 100; return; }
+      var next = r.bands[i + 1];
+      interest += (Math.min(amount, next ? next[0] : amount) - b[0]) * b[1] / 100;
+    });
+    out(r.id, fmt.format(interest * r.keep));
+  });
+};
+</script>""")
+
 for t in TOOLS:
     path = f"tools/{t['slug']}/"
     form, js = CALCS[t["slug"]]
@@ -456,8 +524,10 @@ for old, new in REDIRECTS.items():
 sm_path = os.path.join(ROOT, "sitemap.xml")
 sm = open(sm_path).read()
 sm = re.sub(r"\s*<url>\s*<loc>[^<]*/(learn\.html|budget-kinsenas-katapusan\.html|emergency-fund-philippines\.html|how-to-compute-net-worth\.html|learn/[^<]*|tools/[^<]*)</loc>[\s\S]*?</url>", "", sm)
-new_urls = ["learn/", "tools/"] + [f"learn/{a['slug']}/" for a in ARTICLES] + [f"tools/{t['slug']}/" for t in TOOLS]
-entries = "".join(f"  <url>\n    <loc>{BASE}/{u}</loc>\n    <lastmod>{REVIEWED}</lastmod>\n  </url>\n" for u in new_urls)
+new_urls = [("learn/", REVIEWED), ("tools/", REVIEWED)]
+new_urls += [(f"learn/{a['slug']}/", a.get("updated", REVIEWED)) for a in ARTICLES]
+new_urls += [(f"tools/{t['slug']}/", t.get("updated", REVIEWED)) for t in TOOLS]
+entries = "".join(f"  <url>\n    <loc>{BASE}/{u}</loc>\n    <lastmod>{d}</lastmod>\n  </url>\n" for u, d in new_urls)
 sm = sm.replace("</urlset>", entries + "</urlset>")
 open(sm_path, "w").write(sm)
 
