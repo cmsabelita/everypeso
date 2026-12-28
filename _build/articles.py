@@ -253,6 +253,7 @@ ARTICLES = [
     },
     {
         "slug": "how-to-start-saving",
+        "updated": "2026-12-28",
         "topic": "saving",
         "title": "Paano Mag-ipon: How to Start Saving Money From Your Salary",
         "h1": "How to start saving money (paano mag-ipon)",
@@ -275,6 +276,8 @@ ARTICLES = [
 
 <h2>4. Give every peso a goal</h2>
 <p>Name each target with an amount, such as "Emergency fund: ₱60,000" or "Japan trip: ₱80,000 by October". A named target is easier to measure. Start with an <a href="/learn/emergency-fund/">emergency fund</a>, then add goals for big plans.</p>
+<h3>Paano mag-ipon ng ₱100,000 in a year</h3>
+<p>To reach ₱100,000 in 12 months, save about ₱8,334 a month, ₱4,167 every 15th and 30th, or ₱1,924 a week. If that is too much, give it two years: about ₱4,167 a month. These amounts do not count any interest.</p>
 
 <h2>5. Try an ipon challenge</h2>
 <ul>
@@ -293,6 +296,7 @@ ARTICLES = [
             ("Paano mag-ipon kahit maliit ang sweldo?", "Start with a small fixed amount every payday, move it to a separate account first, and raise it whenever your income goes up."),
             ("How much should I save from my salary?", "Aim for 20% of take-home pay if you can. If not, start with 5 to 10% and increase it over time."),
             ("How much do you save in the 52-week challenge?", "Saving ₱50 more each week for 52 weeks adds up to ₱68,900."),
+            ("How do I save ₱100,000 in a year?", "Save about ₱4,167 on each of your 24 paydays, or ₱8,334 a month. Move it to a separate account on payday, before you spend."),
         ],
     },
     {
